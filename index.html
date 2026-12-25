@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LUYỆN NGHE ĐÀI VOA &amp; BBC (73 Bài · 20 Chủ đề)</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+      color: #fde047;
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .pill.score { color: #fde047; border-color: #eab308; }
+    .controls-bar {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tab-group, .opt-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select {
+      font-size: 20px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    select#lessonSelect { max-width: 310px; }
+    button.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    button.voa.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+    button.bbc.active {
+      background: #dc2626;
+      border-color: #f87171;
+    }
+    button.primary {
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #fff;
+    }
+    button.warn {
+      background: #d97706;
+      border-color: #fbbf24;
+      color: #fff;
+    }
+    button.small {
+      padding: 5px 10px;
+      font-size: 20px;
+    }
+    button:active { transform: scale(0.98); }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge.voa { background: #0369a1; color: #e0f2fe; }
+    .badge.bbc { background: #b91c1c; color: #fee2e2; }
+    .badge.topic { background: #4338ca; color: #e0e7ff; text-transform: none; }
+    .lesson-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .audio-panel {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audio-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .status-line {
+      font-size: 20px;
+      color: #94a3b8;
+    }
+    .speed-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+    }
+    input[type="range"] {
+      width: 130px;
+      accent-color: #38bdf8;
+    }
+    .transcript-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      line-height: 1.7;
+      font-size: 20px;
+    }
+    .en-text { color: #f8fafc; }
+    .vi-text {
+      color: #fde68a;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #475569;
+      font-size: 20px;
+    }
+    .hidden { display: none !important; }
+
+    .sentences-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sent-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sent-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sent-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sent-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .sent-ans {
+      padding-top: 6px;
+      border-top: 1px dashed #475569;
+      font-size: 20px;
+      line-height: 1.55;
+    }
+    .sent-ans .en { color: #f8fafc; font-weight: 600; }
+    .sent-ans .vi { color: #fde68a; margin-top: 4px; }
+
+    .quiz-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .q-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: #1e293b;
+      border: 1px solid #475569;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 20px;
+      color: #f8fafc;
+    }
+    .opt-btn.correct {
+      background: #14532d;
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+    .opt-btn.wrong {
+      background: #7f1d1d;
+      border-color: #f87171;
+      color: #fee2e2;
+    }
+    .dictation-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      font-size: 20px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .feedback {
+      font-size: 20px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid #475569;
+    }
+    .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .vocab-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vocab-word { color: #38bdf8; font-weight: 700; }
+    .vocab-vi { color: #fde68a; }
+
+    input[type="search"], input[type="text"].search-input {
+      font-size: 20px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      min-width: 190px;
+      outline: none;
+    }
+    input.search-input:focus {
+      border-color: #38bdf8;
+    }
+    .pill.done { color: #4ade80; border-color: #22c55e; }
+    button.guide-btn {
+      background: #4f46e5;
+      border-color: #818cf8;
+      color: #fff;
+      font-weight: 700;
+    }
+    button.done-btn {
+      background: #0f766e;
+      border-color: #2dd4bf;
+      color: #fff;
+    }
+    button.done-btn.is-done {
+      background: #15803d;
+      border-color: #4ade80;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-card {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      color: #f8fafc;
+      line-height: 1.6;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .modal-card h3 {
+      margin: 0 0 10px;
+      color: #fde047;
+      font-size: 20px;
+    }
+    .modal-card ul {
+      margin: 8px 0 14px 18px;
+      padding: 0;
+    }
+    .modal-card li { margin-bottom: 6px; font-size: 25px; }
+
+    canvas#fwCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fwCanvas"></canvas>
+  <div class="app">
+    <header>
+      <div>
+        <h1>🎧 LUYỆN NGHE ĐÀI VOA &amp; BBC</h1>
+        <div class="subtitle">73 bài nghe · 20 chủ đề · Đọc từng câu · Đáp án EN &amp; VI</div>
+      </div>
+      <div class="hud">
+        <div class="pill score" id="scorePill">Điểm: 0</div>
+        <div class="pill" id="streakPill">Đúng liên tiếp: 0</div>
+        <div class="pill done" id="progressPill">Đã học: 0/73</div>
+        <div class="pill" id="countPill">Số bài: 73</div>
+        <button id="guideBtn" class="guide-btn small" type="button">❓ HƯỚNG DẪN</button>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="tab-group">
+        <button id="btnAll" class="active" type="button">Tất cả đài</button>
+        <button id="btnVOA" class="voa" type="button">VOA (Mỹ)</button>
+        <button id="btnBBC" class="bbc" type="button">BBC (Anh)</button>
+      </div>
+      <div class="opt-group">
+        <select id="topicSelect" aria-label="Chọn chủ đề">
+          <option value="ALL">📚 Tất cả 20 chủ đề</option>
+          <option value="Kinh tế">Kinh tế</option>
+          <option value="Công nghệ">Công nghệ</option>
+          <option value="Sức khỏe">Sức khỏe</option>
+          <option value="Văn hóa">Văn hóa</option>
+          <option value="Chiến sự">Chiến sự</option>
+          <option value="Thiên tai">Thiên tai</option>
+          <option value="Khí hậu">Khí hậu</option>
+          <option value="Bóng đá">Bóng đá</option>
+          <option value="Âm nhạc">Âm nhạc</option>
+          <option value="Thời trang">Thời trang</option>
+          <option value="Học đường">Học đường</option>
+          <option value="Du lịch">Du lịch</option>
+          <option value="Y tế toàn cầu">Y tế toàn cầu</option>
+          <option value="Cạnh tranh chiến lược">Cạnh tranh chiến lược</option>
+          <option value="Giao thông">Giao thông</option>
+          <option value="Mạng xã hội">Mạng xã hội</option>
+          <option value="Xe điện">Xe điện</option>
+          <option value="Tôn giáo">Tôn giáo</option>
+          <option value="Trí tuệ nhân tạo">Trí tuệ nhân tạo</option>
+          <option value="Games">Games</option>
+        </select>
+        <input id="searchInput" class="search-input" type="text" placeholder="🔍 Tìm từ khóa..." aria-label="Tìm bài theo từ khóa" />
+        <select id="statusFilter" aria-label="Lọc trạng thái học">
+          <option value="ALL">Tất cả trạng thái</option>
+          <option value="UNLEARNED">Chưa học</option>
+          <option value="LEARNED">Đã học ✓</option>
+        </select>
+        <select id="lessonSelect" aria-label="Chọn bài nghe"></select>
+        <button id="nextBtn" type="button">Bài tiếp ▶</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge-row">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <span id="stationBadge" class="badge voa">VOA</span>
+          <span id="topicBadge" class="badge topic">Chủ đề</span>
+          <span id="levelBadge" style="font-size:20px; color:#cbd5e1;">Cơ bản</span>
+        </div>
+        <div class="tab-group">
+          <button id="modeListen" class="active" type="button">Nghe &amp; Trắc nghiệm</button>
+          <button id="modeDict" type="button">Nghe chép chính tả</button>
+        </div>
+      </div>
+
+      <h2 class="lesson-title" id="lessonTitle">Tiêu đề bài nghe</h2>
+      <div id="anchorInfo" style="font-size:20px; color:#93c5fd; background:#0f172a; border:1px solid #334155; border-radius:9px; padding:7px 11px;">🎙️ Phát thanh viên: —</div>
+
+      <div class="audio-panel">
+        <div class="audio-buttons">
+          <button class="primary" id="playBtn" type="button">▶ Nghe cả bản tin</button>
+          <button id="pauseBtn" type="button">⏸ Tạm dừng</button>
+          <button id="stopBtn" type="button">⏹ Dừng</button>
+          <button id="toggleEnBtn" type="button">Hiện/Ẩn cả bài (EN)</button>
+          <button id="toggleViBtn" type="button">Hiện/Ẩn cả bài (VI)</button>
+          <button id="markDoneBtn" class="done-btn" type="button">☐ Đánh dấu đã học</button>
+        </div>
+        <div class="speed-wrap">
+          <label for="rateRange">Tốc độ đọc: <strong id="rateVal">0.90x</strong></label>
+          <input type="range" id="rateRange" min="0.65" max="1.35" step="0.05" value="0.90" />
+          <span class="status-line" id="voiceStatus">Sẵn sàng phát âm</span>
+        </div>
+      </div>
+
+      <div id="transcriptBox" class="transcript-box hidden">
+        <div style="font-size:20px; font-weight:700; color:#38bdf8; margin-bottom:4px;">Bản tin tiếng Anh:</div>
+        <div id="enText" class="en-text"></div>
+        <div id="viWrap" class="vi-text hidden">
+          <div style="font-size:20px; font-weight:700; color:#fde047; margin-bottom:4px;">Bản dịch tiếng Việt:</div>
+          <div id="viText"></div>
+        </div>
+      </div>
+
+      <div class="sentences-box">
+        <div class="sent-header">
+          <div style="font-weight:700; color:#fde047; font-size:20px;">📝 Luyện nghe từng câu &amp; Đáp án EN / VI</div>
+          <div class="audio-buttons">
+            <button class="small warn" id="showAllSentBtn" type="button">Hiện tất cả đáp án câu</button>
+            <button class="small" id="hideAllSentBtn" type="button">Ẩn tất cả đáp án câu</button>
+          </div>
+        </div>
+        <div id="sentenceList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div id="quizSection" class="quiz-box"></div>
+
+      <div id="dictSection" class="dictation-area hidden">
+        <div style="font-weight:700; color:#fde047;">Nghe bản tin và gõ lại câu tiếng Anh bạn nghe được:</div>
+        <textarea id="dictInput" placeholder="Gõ nội dung tiếng Anh vào đây..."></textarea>
+        <div class="audio-buttons">
+          <button class="primary" id="checkDictBtn" type="button">Kiểm tra chính tả</button>
+          <button class="warn" id="showDictAnsBtn" type="button">Xem đáp án cả bài (EN &amp; VI)</button>
+        </div>
+        <div id="dictFeedback" class="feedback hidden"></div>
+      </div>
+
+      <div>
+        <div style="font-weight:700; font-size:20px; color:#cbd5e1; margin-bottom:8px;">📚 Từ vựng trọng tâm</div>
+        <div id="vocabList" class="vocab-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <h3 id="guideTitle">📖 HƯỚNG DẪN SỬ DỤNG</h3>
+      <ul>
+        <li><strong>Chọn đài &amp; chủ đề:</strong> Lọc theo đài <b>VOA (giọng Mỹ)</b>, <b>BBC (giọng Anh)</b> và 20 chủ đề ở thanh trên cùng.</li>
+        <li><strong>Tìm kiếm từ khóa:</strong> Gõ từ tiếng Anh hoặc tiếng Việt vào ô <b>🔍 Tìm từ khóa...</b> để lọc nhanh các bài liên quan (tiêu đề, nội dung, từ vựng).</li>
+        <li><strong>Luyện nghe &amp; xem đáp án:</strong> Bấm <b>▶ Nghe cả bản tin</b> hoặc <b>▶ Nghe câu X</b> để nghe từng câu. Dùng <b>Đáp án (EN/VI)</b> để kiểm tra bản tiếng Anh và dịch tiếng Việt.</li>
+        <li><strong>Chế độ luyện tập:</strong> Chuyển giữa <b>Nghe &amp; Trắc nghiệm</b> (trả lời đúng +10 điểm, đủ mốc 100 điểm sẽ bắn pháo hoa) và <b>Nghe chép chính tả</b>.</li>
+        <li><strong>Lưu tiến độ tự động:</strong> Bấm <b>☐ Đánh dấu đã học</b> khi hoàn thành bài. Tiến độ, điểm số và chuỗi đúng liên tiếp được lưu tự động trên máy (localStorage), mở lại vẫn còn.</li>
+      </ul>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button id="resetProgressBtn" class="small warn" type="button">Xóa tiến độ đã lưu</button>
+        <button id="closeGuideBtn" class="small primary" type="button">Đóng hướng dẫn</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = [{"id": "voa1", "station": "VOA", "topic": "Khí hậu", "level": "Cơ bản · A2-B1", "title": "Năng lượng sạch phát triển khắp thế giới (Clean Energy Grows Around the World)", "text": "More countries are building solar and wind power stations this year. Experts say clean energy helps reduce air pollution and creates many new jobs. In small towns, families are also putting solar panels on their roofs to save money on electricity.", "vi": "Năm nay ngày càng nhiều quốc gia xây dựng các nhà máy điện mặt trời và điện gió. Các chuyên gia cho biết năng lượng sạch giúp giảm ô nhiễm không khí và tạo ra nhiều việc làm mới. Ở các thị trấn nhỏ, các gia đình cũng lắp tấm pin mặt trời trên mái nhà để tiết kiệm tiền điện.", "sentences": [{"en": "More countries are building solar and wind power stations this year.", "vi": "Năm nay ngày càng nhiều quốc gia xây dựng các nhà máy điện mặt trời và điện gió."}, {"en": "Experts say clean energy helps reduce air pollution and creates many new jobs.", "vi": "Các chuyên gia cho biết năng lượng sạch giúp giảm ô nhiễm không khí và tạo ra nhiều việc làm mới."}, {"en": "In small towns, families are also putting solar panels on their roofs to save money on electricity.", "vi": "Ở các thị trấn nhỏ, các gia đình cũng lắp tấm pin mặt trời trên mái nhà để tiết kiệm tiền điện."}], "vocab": [{"w": "solar power", "vi": "năng lượng mặt trời"}, {"w": "pollution", "vi": "sự ô nhiễm"}, {"w": "electricity", "vi": "điện năng"}, {"w": "reduce", "vi": "giảm bớt"}], "quiz": [{"q": "What helps reduce air pollution according to experts?", "options": ["More traffic", "Clean energy", "Old factories", "Coal mines"], "ans": 1}, {"q": "Why do families put solar panels on their roofs?", "options": ["To save money on electricity", "To make noise", "To block rain", "To sell water"], "ans": 0}], "title_en": "Clean Energy Grows Around the World", "title_vi": "Năng lượng sạch phát triển khắp thế giới"}, {"id": "voa2", "station": "VOA", "topic": "Học đường", "level": "Cơ bản · A2-B1", "title": "Học tiếng Anh qua thói quen hằng ngày (Learning English Through Daily Habits)", "text": "Teachers recommend listening to short English news stories for fifteen minutes every morning. When learners repeat new words out loud, they remember pronunciation better. Keeping a small notebook for daily phrases also builds confidence when speaking.", "vi": "Các giáo viên khuyên nên nghe các bản tin tiếng Anh ngắn trong mười lăm phút mỗi sáng. Khi người học lặp lại từ mới thành tiếng, họ nhớ phát âm tốt hơn. Giữ một quyển sổ nhỏ ghi các cụm từ hằng ngày cũng giúp xây dựng sự tự tin khi nói.", "sentences": [{"en": "Teachers recommend listening to short English news stories for fifteen minutes every morning.", "vi": "Các giáo viên khuyên nên nghe các bản tin tiếng Anh ngắn trong mười lăm phút mỗi sáng."}, {"en": "When learners repeat new words out loud, they remember pronunciation better.", "vi": "Khi người học lặp lại từ mới thành tiếng, họ nhớ phát âm tốt hơn."}, {"en": "Keeping a small notebook for daily phrases also builds confidence when speaking.", "vi": "Giữ một quyển sổ nhỏ ghi các cụm từ hằng ngày cũng giúp xây dựng sự tự tin khi nói."}], "vocab": [{"w": "recommend", "vi": "khuyên, đề xuất"}, {"w": "pronunciation", "vi": "phát âm"}, {"w": "confidence", "vi": "sự tự tin"}, {"w": "phrase", "vi": "cụm từ"}], "quiz": [{"q": "How long do teachers recommend listening each morning?", "options": ["Five minutes", "Fifteen minutes", "One hour", "Two hours"], "ans": 1}, {"q": "What helps learners remember pronunciation better?", "options": ["Repeating new words out loud", "Watching silently", "Skipping practice", "Only reading fast"], "ans": 0}], "title_en": "Learning English Through Daily Habits", "title_vi": "Học tiếng Anh qua thói quen hằng ngày"}, {"id": "bbc1", "station": "BBC", "topic": "Khí hậu", "level": "Trung cấp · B1-B2", "title": "Các thành phố mở thêm nhiều công viên xanh (Cities Add More Green Parks)", "text": "City planners across Europe are turning unused land into public parks and cycling paths. Researchers have found that trees lower street temperatures during hot summers. Local residents say green spaces make busy neighbourhoods feel calmer and healthier.", "vi": "Các nhà quy hoạch đô thị khắp châu Âu đang biến đất bỏ hoang thành công viên công cộng và đường dành cho xe đạp. Các nhà nghiên cứu phát hiện ra rằng cây xanh giúp hạ nhiệt độ đường phố vào những mùa hè nóng bức. Người dân địa phương nói rằng không gian xanh khiến những khu phố đông đúc trở nên yên bình và lành mạnh hơn.", "sentences": [{"en": "City planners across Europe are turning unused land into public parks and cycling paths.", "vi": "Các nhà quy hoạch đô thị khắp châu Âu đang biến đất bỏ hoang thành công viên công cộng và đường dành cho xe đạp."}, {"en": "Researchers have found that trees lower street temperatures during hot summers.", "vi": "Các nhà nghiên cứu phát hiện ra rằng cây xanh giúp hạ nhiệt độ đường phố vào những mùa hè nóng bức."}, {"en": "Local residents say green spaces make busy neighbourhoods feel calmer and healthier.", "vi": "Người dân địa phương nói rằng không gian xanh khiến những khu phố đông đúc trở nên yên bình và lành mạnh hơn."}], "vocab": [{"w": "city planner", "vi": "nhà quy hoạch đô thị"}, {"w": "cycling path", "vi": "đường xe đạp"}, {"w": "temperature", "vi": "nhiệt độ"}, {"w": "neighbourhood", "vi": "khu phố, vùng lân cận"}], "quiz": [{"q": "What are city planners creating from unused land?", "options": ["Shopping malls", "Public parks and cycling paths", "Airports", "Car parks"], "ans": 1}, {"q": "How do trees help during hot summers?", "options": ["They lower street temperatures", "They increase traffic", "They stop buses", "They dry rivers"], "ans": 0}], "title_en": "Cities Add More Green Parks", "title_vi": "Các thành phố mở thêm nhiều công viên xanh"}, {"id": "bbc2", "station": "BBC", "topic": "Sức khỏe", "level": "Trung cấp · B1-B2", "title": "Cà phê buổi sáng và năng suất làm việc (Morning Coffee and Productivity)", "text": "A new survey shows that many office workers prefer a short walk before starting their first task of the day. While coffee can improve alertness, scientists warn that drinking it too late in the afternoon may disturb sleep. A balanced routine keeps both focus and energy steady.", "vi": "Một khảo sát mới cho thấy nhiều nhân viên văn phòng thích đi bộ ngắn trước khi bắt đầu công việc đầu tiên trong ngày. Dù cà phê có thể giúp tăng sự tỉnh táo, các nhà khoa học cảnh báo rằng uống quá muộn vào buổi chiều có thể làm gián đoạn giấc ngủ. Một thói quen cân bằng giúp duy trì cả sự tập trung lẫn năng lượng ổn định.", "sentences": [{"en": "A new survey shows that many office workers prefer a short walk before starting their first task of the day.", "vi": "Một khảo sát mới cho thấy nhiều nhân viên văn phòng thích đi bộ ngắn trước khi bắt đầu công việc đầu tiên trong ngày."}, {"en": "While coffee can improve alertness, scientists warn that drinking it too late in the afternoon may disturb sleep.", "vi": "Dù cà phê có thể giúp tăng sự tỉnh táo, các nhà khoa học cảnh báo rằng uống quá muộn vào buổi chiều có thể làm gián đoạn giấc ngủ."}, {"en": "A balanced routine keeps both focus and energy steady.", "vi": "Một thói quen cân bằng giúp duy trì cả sự tập trung lẫn năng lượng ổn định."}], "vocab": [{"w": "survey", "vi": "cuộc khảo sát"}, {"w": "alertness", "vi": "sự tỉnh táo"}, {"w": "disturb", "vi": "làm gián đoạn"}, {"w": "steady", "vi": "ổn định"}], "quiz": [{"q": "What do scientists warn about drinking coffee late in the afternoon?", "options": ["It may disturb sleep", "It makes people taller", "It saves time", "It improves vision"], "ans": 0}, {"q": "What helps keep focus and energy steady?", "options": ["A balanced routine", "Working all night", "Skipping breakfast", "Checking emails constantly"], "ans": 0}], "title_en": "Morning Coffee and Productivity", "title_vi": "Cà phê buổi sáng và năng suất làm việc"}, {"id": "voa3", "station": "VOA", "topic": "Học đường", "level": "Trung cấp · B1", "title": "Thư viện công cộng trở thành trung tâm số (Public Libraries Become Digital Hubs)", "text": "Modern public libraries offer much more than printed books. Visitors can now borrow e-books, join free computer classes, and practice speaking languages in small groups. For students without quiet spaces at home, libraries remain a welcoming place to study.", "vi": "Các thư viện công cộng hiện đại mang lại nhiều thứ hơn là sách in. Người đến thư viện giờ có thể mượn sách điện tử, tham gia các lớp tin học miễn phí và luyện nói ngoại ngữ theo nhóm nhỏ. Đối với học sinh không có không gian yên tĩnh ở nhà, thư viện vẫn là nơi học tập thân thiện.", "sentences": [{"en": "Modern public libraries offer much more than printed books.", "vi": "Các thư viện công cộng hiện đại mang lại nhiều thứ hơn là sách in."}, {"en": "Visitors can now borrow e-books, join free computer classes, and practice speaking languages in small groups.", "vi": "Người đến thư viện giờ có thể mượn sách điện tử, tham gia các lớp tin học miễn phí và luyện nói ngoại ngữ theo nhóm nhỏ."}, {"en": "For students without quiet spaces at home, libraries remain a welcoming place to study.", "vi": "Đối với học sinh không có không gian yên tĩnh ở nhà, thư viện vẫn là nơi học tập thân thiện."}], "vocab": [{"w": "borrow", "vi": "mượn"}, {"w": "e-book", "vi": "sách điện tử"}, {"w": "welcoming", "vi": "thân thiện, chào đón"}, {"w": "printed", "vi": "được in ra"}], "quiz": [{"q": "What can visitors borrow at modern public libraries?", "options": ["E-books", "Cars", "Tickets", "Groceries"], "ans": 0}, {"q": "Who finds libraries especially helpful for studying?", "options": ["Students without quiet spaces at home", "Airline pilots", "Chefs", "Athletes"], "ans": 0}], "title_en": "Public Libraries Become Digital Hubs", "title_vi": "Thư viện công cộng trở thành trung tâm số"}, {"id": "bbc3", "station": "BBC", "topic": "Khí hậu", "level": "Trung cấp · B1-B2", "title": "Các dự án dọn rác nhựa đại dương (Ocean Plastic Cleanup Projects)", "text": "Volunteers and engineers are working together to remove plastic waste from coastal waters. Simple barriers placed in rivers can catch bottles before they reach the open sea. Campaigners say reducing single-use plastic in daily shopping is still the most effective solution.", "vi": "Các tình nguyện viên và kỹ sư đang hợp tác để dọn sạch rác thải nhựa khỏi vùng biển ven bờ. Những rào chắn đơn giản đặt trên sông có thể chặn chai nhựa trước khi chúng trôi ra biển khơi. Các nhà vận động cho rằng giảm nhựa dùng một lần khi mua sắm hằng ngày vẫn là giải pháp hiệu quả nhất.", "sentences": [{"en": "Volunteers and engineers are working together to remove plastic waste from coastal waters.", "vi": "Các tình nguyện viên và kỹ sư đang hợp tác để dọn sạch rác thải nhựa khỏi vùng biển ven bờ."}, {"en": "Simple barriers placed in rivers can catch bottles before they reach the open sea.", "vi": "Những rào chắn đơn giản đặt trên sông có thể chặn chai nhựa trước khi chúng trôi ra biển khơi."}, {"en": "Campaigners say reducing single-use plastic in daily shopping is still the most effective solution.", "vi": "Các nhà vận động cho rằng giảm nhựa dùng một lần khi mua sắm hằng ngày vẫn là giải pháp hiệu quả nhất."}], "vocab": [{"w": "volunteer", "vi": "tình nguyện viên"}, {"w": "coastal", "vi": "ven biển"}, {"w": "barrier", "vi": "rào chắn"}, {"w": "single-use", "vi": "dùng một lần"}], "quiz": [{"q": "Where are simple barriers placed to catch plastic bottles?", "options": ["In rivers", "On mountains", "In schools", "On roofs"], "ans": 0}, {"q": "What is described as the most effective solution?", "options": ["Reducing single-use plastic", "Buying more bottles", "Building bigger bins only", "Closing beaches"], "ans": 0}], "title_en": "Ocean Plastic Cleanup Projects", "title_vi": "Các dự án dọn rác nhựa đại dương"}, {"id": "eco1", "station": "VOA", "topic": "Kinh tế", "level": "Trung cấp · B1", "title": "Doanh nghiệp nhỏ phát triển nhờ bán hàng trực tuyến (Small Businesses Grow With Online Sales)", "sentences": [{"en": "Many small shop owners are now selling their products through mobile apps and websites.", "vi": "Nhiều chủ cửa hàng nhỏ hiện nay đang bán sản phẩm của họ qua ứng dụng di động và trang web."}, {"en": "This shift helps them reach customers in other cities without renting expensive stores.", "vi": "Sự chuyển dịch này giúp họ tiếp cận khách hàng ở các thành phố khác mà không cần thuê cửa hàng đắt đỏ."}, {"en": "Local banks are also offering low-interest loans to support digital upgrades.", "vi": "Các ngân hàng địa phương cũng cung cấp các khoản vay lãi suất thấp để hỗ trợ nâng cấp số."}], "vocab": [{"w": "shift", "vi": "sự chuyển dịch"}, {"w": "customer", "vi": "khách hàng"}, {"w": "low-interest loan", "vi": "khoản vay lãi suất thấp"}, {"w": "upgrade", "vi": "nâng cấp"}], "quiz": [{"q": "How are many small shop owners reaching new customers?", "options": ["Through mobile apps and websites", "By closing their shops", "By printing flyers only", "By raising rent"], "ans": 0}, {"q": "What are local banks offering to support them?", "options": ["Free houses", "Low-interest loans", "New cars", "Travel tickets"], "ans": 1}], "text": "Many small shop owners are now selling their products through mobile apps and websites. This shift helps them reach customers in other cities without renting expensive stores. Local banks are also offering low-interest loans to support digital upgrades.", "vi": "Nhiều chủ cửa hàng nhỏ hiện nay đang bán sản phẩm của họ qua ứng dụng di động và trang web. Sự chuyển dịch này giúp họ tiếp cận khách hàng ở các thành phố khác mà không cần thuê cửa hàng đắt đỏ. Các ngân hàng địa phương cũng cung cấp các khoản vay lãi suất thấp để hỗ trợ nâng cấp số.", "title_en": "Small Businesses Grow With Online Sales", "title_vi": "Doanh nghiệp nhỏ phát triển nhờ bán hàng trực tuyến"}, {"id": "eco2", "station": "BBC", "topic": "Kinh tế", "level": "Trung cấp · B1-B2", "title": "Lạm phát có dấu hiệu hạ nhiệt (Inflation Shows Signs of Cooling)", "sentences": [{"en": "Economists report that food and fuel prices have risen more slowly over the past quarter.", "vi": "Các nhà kinh tế báo cáo rằng giá thực phẩm và nhiên liệu đã tăng chậm hơn trong quý vừa qua."}, {"en": "Households still face high housing costs, yet consumer confidence is gradually improving.", "vi": "Các hộ gia đình vẫn đối mặt với chi phí nhà ở cao, nhưng niềm tin người tiêu dùng đang dần cải thiện."}, {"en": "Central banks say they will watch the data closely before changing interest rates.", "vi": "Các ngân hàng trung ương cho biết họ sẽ theo dõi sát số liệu trước khi thay đổi lãi suất."}], "vocab": [{"w": "inflation", "vi": "lạm phát"}, {"w": "quarter", "vi": "quý (3 tháng)"}, {"w": "consumer confidence", "vi": "niềm tin người tiêu dùng"}, {"w": "interest rate", "vi": "lãi suất"}], "quiz": [{"q": "Which prices have risen more slowly?", "options": ["Food and fuel", "Art and music", "Planes and ships", "Gold and silver"], "ans": 0}, {"q": "What will central banks do before changing interest rates?", "options": ["Close banks", "Watch the data closely", "Stop printing money", "Lower taxes"], "ans": 1}], "text": "Economists report that food and fuel prices have risen more slowly over the past quarter. Households still face high housing costs, yet consumer confidence is gradually improving. Central banks say they will watch the data closely before changing interest rates.", "vi": "Các nhà kinh tế báo cáo rằng giá thực phẩm và nhiên liệu đã tăng chậm hơn trong quý vừa qua. Các hộ gia đình vẫn đối mặt với chi phí nhà ở cao, nhưng niềm tin người tiêu dùng đang dần cải thiện. Các ngân hàng trung ương cho biết họ sẽ theo dõi sát số liệu trước khi thay đổi lãi suất.", "title_en": "Inflation Shows Signs of Cooling", "title_vi": "Lạm phát có dấu hiệu hạ nhiệt"}, {"id": "eco3", "station": "VOA", "topic": "Kinh tế", "level": "Cơ bản · A2-B1", "title": "Xuất khẩu cà phê đạt giá trị kỷ lục (Coffee Exports Reach Record Value)", "sentences": [{"en": "Farmers in tropical regions harvested a strong coffee crop this season.", "vi": "Nông dân ở các vùng nhiệt đới đã thu hoạch một vụ cà phê bội thu mùa này."}, {"en": "Higher demand from Asia and Europe pushed export prices to a five-year high.", "vi": "Nhu cầu cao hơn từ châu Á và châu Âu đã đẩy giá xuất khẩu lên mức cao nhất trong 5 năm."}, {"en": "Local exporters are investing in better drying machines to keep bean quality steady.", "vi": "Các nhà xuất khẩu địa phương đang đầu tư vào máy sấy tốt hơn để giữ chất lượng hạt ổn định."}], "vocab": [{"w": "export", "vi": "xuất khẩu"}, {"w": "harvest", "vi": "thu hoạch"}, {"w": "demand", "vi": "nhu cầu"}, {"w": "quality", "vi": "chất lượng"}], "quiz": [{"q": "Where did higher coffee demand come from?", "options": ["Asia and Europe", "Antarctica", "Desert towns", "Only local cafes"], "ans": 0}, {"q": "Why are exporters buying better drying machines?", "options": ["To keep bean quality steady", "To cut down trees", "To make tea", "To save water"], "ans": 0}], "text": "Farmers in tropical regions harvested a strong coffee crop this season. Higher demand from Asia and Europe pushed export prices to a five-year high. Local exporters are investing in better drying machines to keep bean quality steady.", "vi": "Nông dân ở các vùng nhiệt đới đã thu hoạch một vụ cà phê bội thu mùa này. Nhu cầu cao hơn từ châu Á và châu Âu đã đẩy giá xuất khẩu lên mức cao nhất trong 5 năm. Các nhà xuất khẩu địa phương đang đầu tư vào máy sấy tốt hơn để giữ chất lượng hạt ổn định.", "title_en": "Coffee Exports Reach Record Value", "title_vi": "Xuất khẩu cà phê đạt giá trị kỷ lục"}, {"id": "eco4", "station": "BBC", "topic": "Kinh tế", "level": "Trung cấp · B1-B2", "title": "Làm việc từ xa thay đổi nhu cầu văn phòng (Remote Work Changes Office Demand)", "sentences": [{"en": "Many companies now allow staff to work from home two or three days a week.", "vi": "Nhiều công ty hiện cho phép nhân viên làm việc tại nhà hai hoặc ba ngày mỗi tuần."}, {"en": "As a result, firms are renting smaller offices and designing more shared meeting rooms.", "vi": "Kết quả là các doanh nghiệp đang thuê văn phòng nhỏ hơn và thiết kế thêm phòng họp dùng chung."}, {"en": "City centres are adjusting by welcoming more restaurants and residential apartments.", "vi": "Các trung tâm thành phố đang thích nghi bằng cách đón thêm nhà hàng và căn hộ dân cư."}], "vocab": [{"w": "remote work", "vi": "làm việc từ xa"}, {"w": "shared", "vi": "dùng chung"}, {"w": "adjust", "vi": "thích nghi, điều chỉnh"}, {"w": "residential", "vi": "thuộc khu dân cư"}], "quiz": [{"q": "How often can many staff work from home?", "options": ["Never", "Two or three days a week", "Once a year", "Every hour"], "ans": 1}, {"q": "How are firms changing their offices?", "options": ["Renting smaller offices with shared meeting rooms", "Buying stadiums", "Closing all teams", "Removing desks"], "ans": 0}], "text": "Many companies now allow staff to work from home two or three days a week. As a result, firms are renting smaller offices and designing more shared meeting rooms. City centres are adjusting by welcoming more restaurants and residential apartments.", "vi": "Nhiều công ty hiện cho phép nhân viên làm việc tại nhà hai hoặc ba ngày mỗi tuần. Kết quả là các doanh nghiệp đang thuê văn phòng nhỏ hơn và thiết kế thêm phòng họp dùng chung. Các trung tâm thành phố đang thích nghi bằng cách đón thêm nhà hàng và căn hộ dân cư.", "title_en": "Remote Work Changes Office Demand", "title_vi": "Làm việc từ xa thay đổi nhu cầu văn phòng"}, {"id": "eco5", "station": "VOA", "topic": "Kinh tế", "level": "Cơ bản · A2-B1", "title": "Thanh toán số thay thế tiền mặt ở chợ (Digital Payments Replace Cash in Markets)", "sentences": [{"en": "Street vendors and grocery shops increasingly accept QR code payments from phones.", "vi": "Người bán hàng rong và cửa hàng tạp hóa ngày càng chấp nhận thanh toán mã QR qua điện thoại."}, {"en": "Shoppers like the speed and convenience because they do not need to carry coins.", "vi": "Người mua hàng thích tốc độ và sự tiện lợi vì họ không cần mang theo tiền lẻ."}, {"en": "Store owners also say digital records help them track daily sales easily.", "vi": "Chủ cửa hàng cũng nói rằng hồ sơ số giúp họ theo dõi doanh thu hằng ngày dễ dàng."}], "vocab": [{"w": "vendor", "vi": "người bán hàng"}, {"w": "convenience", "vi": "sự tiện lợi"}, {"w": "record", "vi": "hồ sơ, ghi chép"}, {"w": "track", "vi": "theo dõi"}], "quiz": [{"q": "Why do shoppers like QR code payments?", "options": ["Speed and convenience", "Higher prices", "Slower lines", "More coins"], "ans": 0}, {"q": "How do digital records help store owners?", "options": ["Track daily sales easily", "Close earlier", "Avoid customers", "Print newspapers"], "ans": 0}], "text": "Street vendors and grocery shops increasingly accept QR code payments from phones. Shoppers like the speed and convenience because they do not need to carry coins. Store owners also say digital records help them track daily sales easily.", "vi": "Người bán hàng rong và cửa hàng tạp hóa ngày càng chấp nhận thanh toán mã QR qua điện thoại. Người mua hàng thích tốc độ và sự tiện lợi vì họ không cần mang theo tiền lẻ. Chủ cửa hàng cũng nói rằng hồ sơ số giúp họ theo dõi doanh thu hằng ngày dễ dàng.", "title_en": "Digital Payments Replace Cash in Markets", "title_vi": "Thanh toán số thay thế tiền mặt ở chợ"}, {"id": "tech1", "station": "VOA", "topic": "Công nghệ", "level": "Trung cấp · B1", "title": "Công cụ AI hỗ trợ bác sĩ tại bệnh viện (AI Tools Assist Doctors in Hospitals)", "sentences": [{"en": "New software can scan X-ray images in seconds to highlight possible health problems.", "vi": "Phần mềm mới có thể quét ảnh X-quang trong vài giây để làm nổi bật các vấn đề sức khỏe tiềm ẩn."}, {"en": "Doctors still make the final decision, yet the tool saves valuable time during busy shifts.", "vi": "Các bác sĩ vẫn đưa ra quyết định cuối cùng, nhưng công cụ này tiết kiệm thời gian quý báu trong ca trực bận rộn."}, {"en": "Hospitals say early detection helps patients start treatment much sooner.", "vi": "Các bệnh viện cho biết phát hiện sớm giúp bệnh nhân bắt đầu điều trị sớm hơn nhiều."}], "vocab": [{"w": "scan", "vi": "quét"}, {"w": "highlight", "vi": "làm nổi bật"}, {"w": "valuable", "vi": "quý giá"}, {"w": "detection", "vi": "sự phát hiện"}], "quiz": [{"q": "Who makes the final medical decision?", "options": ["The software", "The doctors", "The patients alone", "The computers"], "ans": 1}, {"q": "What is a main benefit of early detection?", "options": ["Patients start treatment sooner", "Longer waiting lines", "More X-rays", "Less sleep"], "ans": 0}], "text": "New software can scan X-ray images in seconds to highlight possible health problems. Doctors still make the final decision, yet the tool saves valuable time during busy shifts. Hospitals say early detection helps patients start treatment much sooner.", "vi": "Phần mềm mới có thể quét ảnh X-quang trong vài giây để làm nổi bật các vấn đề sức khỏe tiềm ẩn. Các bác sĩ vẫn đưa ra quyết định cuối cùng, nhưng công cụ này tiết kiệm thời gian quý báu trong ca trực bận rộn. Các bệnh viện cho biết phát hiện sớm giúp bệnh nhân bắt đầu điều trị sớm hơn nhiều.", "title_en": "AI Tools Assist Doctors in Hospitals", "title_vi": "Công cụ AI hỗ trợ bác sĩ tại bệnh viện"}, {"id": "tech2", "station": "BBC", "topic": "Công nghệ", "level": "Trung cấp · B1-B2", "title": "Xe buýt điện mở rộng khắp các thành phố (Electric Buses Expand Across Cities)", "sentences": [{"en": "Transport authorities are replacing older diesel buses with quiet electric models.", "vi": "Các cơ quan giao thông đang thay thế xe buýt chạy dầu cũ bằng các mẫu xe điện êm ái."}, {"en": "Fast-charging stations at depots allow the buses to recharge overnight.", "vi": "Các trạm sạc nhanh tại bến cho phép xe buýt sạc lại qua đêm."}, {"en": "Passengers say the smoother ride makes daily commuting far more pleasant.", "vi": "Hành khách cho biết chuyến đi êm hơn giúp việc đi lại hằng ngày dễ chịu hơn nhiều."}], "vocab": [{"w": "authority", "vi": "cơ quan chức năng"}, {"w": "replace", "vi": "thay thế"}, {"w": "commuting", "vi": "việc đi lại hằng ngày"}, {"w": "pleasant", "vi": "dễ chịu"}], "quiz": [{"q": "What is replacing older diesel buses?", "options": ["Electric models", "Steam trains", "Boats", "Motorbikes"], "ans": 0}, {"q": "When do the buses recharge?", "options": ["Overnight", "Only in winter", "During heavy rain", "Never"], "ans": 0}], "text": "Transport authorities are replacing older diesel buses with quiet electric models. Fast-charging stations at depots allow the buses to recharge overnight. Passengers say the smoother ride makes daily commuting far more pleasant.", "vi": "Các cơ quan giao thông đang thay thế xe buýt chạy dầu cũ bằng các mẫu xe điện êm ái. Các trạm sạc nhanh tại bến cho phép xe buýt sạc lại qua đêm. Hành khách cho biết chuyến đi êm hơn giúp việc đi lại hằng ngày dễ chịu hơn nhiều.", "title_en": "Electric Buses Expand Across Cities", "title_vi": "Xe buýt điện mở rộng khắp các thành phố"}, {"id": "tech3", "station": "VOA", "topic": "Công nghệ", "level": "Cơ bản · A2-B1", "title": "Mật khẩu mạnh bảo vệ tài khoản trực tuyến (Strong Passwords Protect Online Accounts)", "sentences": [{"en": "Cybersecurity experts warn users not to reuse the same password on every website.", "vi": "Các chuyên gia an ninh mạng cảnh báo người dùng không nên dùng lại cùng một mật khẩu trên mọi trang web."}, {"en": "Combining letters, numbers, and symbols makes an account much harder to break into.", "vi": "Kết hợp chữ cái, con số và ký hiệu khiến tài khoản khó bị xâm nhập hơn nhiều."}, {"en": "Turning on two-step verification adds an extra layer of safety on mobile phones.", "vi": "Bật xác minh hai bước sẽ thêm một lớp bảo mật trên điện thoại di động."}], "vocab": [{"w": "cybersecurity", "vi": "an ninh mạng"}, {"w": "reuse", "vi": "dùng lại"}, {"w": "symbol", "vi": "ký hiệu"}, {"w": "verification", "vi": "xác minh"}], "quiz": [{"q": "What should users avoid doing with passwords?", "options": ["Making them long", "Reusing the same password everywhere", "Adding symbols", "Using two-step verification"], "ans": 1}, {"q": "What adds an extra layer of safety?", "options": ["Two-step verification", "Sharing passwords", "Short names", "Public Wi-Fi"], "ans": 0}], "text": "Cybersecurity experts warn users not to reuse the same password on every website. Combining letters, numbers, and symbols makes an account much harder to break into. Turning on two-step verification adds an extra layer of safety on mobile phones.", "vi": "Các chuyên gia an ninh mạng cảnh báo người dùng không nên dùng lại cùng một mật khẩu trên mọi trang web. Kết hợp chữ cái, con số và ký hiệu khiến tài khoản khó bị xâm nhập hơn nhiều. Bật xác minh hai bước sẽ thêm một lớp bảo mật trên điện thoại di động.", "title_en": "Strong Passwords Protect Online Accounts", "title_vi": "Mật khẩu mạnh bảo vệ tài khoản trực tuyến"}, {"id": "tech4", "station": "BBC", "topic": "Công nghệ", "level": "Trung cấp · B1-B2", "title": "Drone vận chuyển thuốc đến vùng sâu vùng xa (Drones Deliver Medicine to Remote Areas)", "sentences": [{"en": "Medical teams in mountainous regions are using small drones to carry vaccines quickly.", "vi": "Các đội y tế ở vùng núi đang dùng thiết bị bay không người lái nhỏ để vận chuyển vắc-xin nhanh chóng."}, {"en": "Deliveries that once took hours by road now arrive in less than twenty minutes.", "vi": "Những chuyến giao hàng từng mất hàng giờ đi đường bộ nay đến nơi trong chưa đầy hai mươi phút."}, {"en": "Engineers are testing stronger batteries so drones can fly safely in windy weather.", "vi": "Các kỹ sư đang thử nghiệm pin mạnh hơn để drone có thể bay an toàn khi thời tiết có gió."}], "vocab": [{"w": "drone", "vi": "máy bay không người lái"}, {"w": "mountainous", "vi": "miền núi"}, {"w": "delivery", "vi": "sự giao hàng"}, {"w": "battery", "vi": "pin"}], "quiz": [{"q": "What do the drones carry to mountainous regions?", "options": ["Vaccines", "Furniture", "Books", "Cars"], "ans": 0}, {"q": "Why are engineers testing stronger batteries?", "options": ["To fly safely in windy weather", "To make drones heavier", "To take louder videos", "To lower speeds"], "ans": 0}], "text": "Medical teams in mountainous regions are using small drones to carry vaccines quickly. Deliveries that once took hours by road now arrive in less than twenty minutes. Engineers are testing stronger batteries so drones can fly safely in windy weather.", "vi": "Các đội y tế ở vùng núi đang dùng thiết bị bay không người lái nhỏ để vận chuyển vắc-xin nhanh chóng. Những chuyến giao hàng từng mất hàng giờ đi đường bộ nay đến nơi trong chưa đầy hai mươi phút. Các kỹ sư đang thử nghiệm pin mạnh hơn để drone có thể bay an toàn khi thời tiết có gió.", "title_en": "Drones Deliver Medicine to Remote Areas", "title_vi": "Drone vận chuyển thuốc đến vùng sâu vùng xa"}, {"id": "tech5", "station": "VOA", "topic": "Công nghệ", "level": "Cơ bản · A2-B1", "title": "Ứng dụng dịch giọng nói hỗ trợ du khách (Voice Translation Apps Help Travelers)", "sentences": [{"en": "Smartphone apps can now translate spoken sentences into dozens of languages instantly.", "vi": "Các ứng dụng điện thoại thông minh giờ có thể dịch ngay lập tức các câu nói sang hàng chục ngôn ngữ."}, {"en": "Tourists use them to ask for directions, order food, and read street signs.", "vi": "Du khách dùng chúng để hỏi đường, gọi món và đọc biển chỉ dẫn."}, {"en": "Even offline modes are available when travelers do not have an internet connection.", "vi": "Ngay cả chế độ ngoại tuyến cũng có sẵn khi du khách không có kết nối internet."}], "vocab": [{"w": "translate", "vi": "dịch thuật"}, {"w": "instantly", "vi": "ngay lập tức"}, {"w": "direction", "vi": "phương hướng, chỉ đường"}, {"w": "offline mode", "vi": "chế độ ngoại tuyến"}], "quiz": [{"q": "What can travelers use voice translation apps for?", "options": ["Asking for directions and ordering food", "Fixing cars", "Cooking soup", "Building homes"], "ans": 0}, {"q": "What helps when there is no internet connection?", "options": ["Offline modes", "Long cables", "Paper maps only", "Extra cameras"], "ans": 0}], "text": "Smartphone apps can now translate spoken sentences into dozens of languages instantly. Tourists use them to ask for directions, order food, and read street signs. Even offline modes are available when travelers do not have an internet connection.", "vi": "Các ứng dụng điện thoại thông minh giờ có thể dịch ngay lập tức các câu nói sang hàng chục ngôn ngữ. Du khách dùng chúng để hỏi đường, gọi món và đọc biển chỉ dẫn. Ngay cả chế độ ngoại tuyến cũng có sẵn khi du khách không có kết nối internet.", "title_en": "Voice Translation Apps Help Travelers", "title_vi": "Ứng dụng dịch giọng nói hỗ trợ du khách"}, {"id": "hlt1", "station": "VOA", "topic": "Sức khỏe", "level": "Cơ bản · A2-B1", "title": "Đi bộ hằng ngày tăng cường sức khỏe tim mạch (Daily Walking Boosts Heart Health)", "sentences": [{"en": "Health experts say walking thirty minutes a day can lower the risk of heart disease.", "vi": "Các chuyên gia sức khỏe cho biết đi bộ ba mươi phút mỗi ngày có thể giảm nguy cơ bệnh tim."}, {"en": "Walking outdoors also reduces stress and improves mood after a long workday.", "vi": "Đi bộ ngoài trời cũng giúp giảm căng thẳng và cải thiện tâm trạng sau một ngày làm việc dài."}, {"en": "Simple habits like taking the stairs make it easier to stay active every day.", "vi": "Những thói quen đơn giản như đi cầu thang bộ giúp việc vận động mỗi ngày trở nên dễ dàng hơn."}], "vocab": [{"w": "risk", "vi": "nguy cơ"}, {"w": "mood", "vi": "tâm trạng"}, {"w": "habit", "vi": "thói quen"}, {"w": "active", "vi": "năng động"}], "quiz": [{"q": "How long should people walk daily according to experts?", "options": ["Thirty minutes", "Five hours", "Two minutes", "Once a month"], "ans": 0}, {"q": "What simple habit helps people stay active?", "options": ["Taking the stairs", "Sleeping all day", "Watching TV", "Skipping meals"], "ans": 0}], "text": "Health experts say walking thirty minutes a day can lower the risk of heart disease. Walking outdoors also reduces stress and improves mood after a long workday. Simple habits like taking the stairs make it easier to stay active every day.", "vi": "Các chuyên gia sức khỏe cho biết đi bộ ba mươi phút mỗi ngày có thể giảm nguy cơ bệnh tim. Đi bộ ngoài trời cũng giúp giảm căng thẳng và cải thiện tâm trạng sau một ngày làm việc dài. Những thói quen đơn giản như đi cầu thang bộ giúp việc vận động mỗi ngày trở nên dễ dàng hơn.", "title_en": "Daily Walking Boosts Heart Health", "title_vi": "Đi bộ hằng ngày tăng cường sức khỏe tim mạch"}, {"id": "hlt2", "station": "BBC", "topic": "Sức khỏe", "level": "Trung cấp · B1-B2", "title": "Ngủ ngon giúp cải thiện trí nhớ (Good Sleep Improves Memory)", "sentences": [{"en": "Scientists confirm that adults need about seven to eight hours of quality sleep each night.", "vi": "Các nhà khoa học xác nhận người lớn cần khoảng bảy đến tám giờ ngủ chất lượng mỗi đêm."}, {"en": "During deep sleep, the brain organizes new information learned during the day.", "vi": "Trong giấc ngủ sâu, não bộ sắp xếp lại những thông tin mới học được trong ngày."}, {"en": "Turning off bright screens an hour before bed helps people fall asleep faster.", "vi": "Tắt các màn hình sáng một giờ trước khi ngủ giúp mọi người dễ ngủ hơn."}], "vocab": [{"w": "confirm", "vi": "xác nhận"}, {"w": "deep sleep", "vi": "giấc ngủ sâu"}, {"w": "organize", "vi": "sắp xếp"}, {"w": "bright screen", "vi": "màn hình sáng"}], "quiz": [{"q": "What does the brain do during deep sleep?", "options": ["Organizes new information", "Forgets everything", "Stops working", "Makes noise"], "ans": 0}, {"q": "What helps people fall asleep faster?", "options": ["Turning off bright screens before bed", "Drinking espresso", "Running at midnight", "Checking emails"], "ans": 0}], "text": "Scientists confirm that adults need about seven to eight hours of quality sleep each night. During deep sleep, the brain organizes new information learned during the day. Turning off bright screens an hour before bed helps people fall asleep faster.", "vi": "Các nhà khoa học xác nhận người lớn cần khoảng bảy đến tám giờ ngủ chất lượng mỗi đêm. Trong giấc ngủ sâu, não bộ sắp xếp lại những thông tin mới học được trong ngày. Tắt các màn hình sáng một giờ trước khi ngủ giúp mọi người dễ ngủ hơn.", "title_en": "Good Sleep Improves Memory", "title_vi": "Ngủ ngon giúp cải thiện trí nhớ"}, {"id": "hlt3", "station": "VOA", "topic": "Sức khỏe", "level": "Cơ bản · A2-B1", "title": "Uống đủ nước khi thời tiết nắng nóng (Drinking Enough Water in Hot Weather)", "sentences": [{"en": "Doctors remind people to drink water regularly even before they feel thirsty.", "vi": "Các bác sĩ nhắc mọi người uống nước đều đặn ngay cả trước khi cảm thấy khát."}, {"en": "Staying hydrated prevents headaches and keeps energy levels up during summer.", "vi": "Giữ đủ nước giúp ngăn ngừa đau đầu và duy trì năng lượng suốt mùa hè."}, {"en": "Fresh fruit such as watermelon and oranges also provides extra water and vitamins.", "vi": "Trái cây tươi như dưa hấu và cam cũng cung cấp thêm nước và vitamin."}], "vocab": [{"w": "regularly", "vi": "đều đặn"}, {"w": "hydrated", "vi": "đủ nước"}, {"w": "headache", "vi": "đau đầu"}, {"w": "vitamin", "vi": "vitamin"}], "quiz": [{"q": "When should people drink water?", "options": ["Only when sick", "Regularly before feeling thirsty", "Once a day", "Only at night"], "ans": 1}, {"q": "Which fruits provide extra water?", "options": ["Watermelon and oranges", "Chips and candy", "Bread and rice", "Coffee beans"], "ans": 0}], "text": "Doctors remind people to drink water regularly even before they feel thirsty. Staying hydrated prevents headaches and keeps energy levels up during summer. Fresh fruit such as watermelon and oranges also provides extra water and vitamins.", "vi": "Các bác sĩ nhắc mọi người uống nước đều đặn ngay cả trước khi cảm thấy khát. Giữ đủ nước giúp ngăn ngừa đau đầu và duy trì năng lượng suốt mùa hè. Trái cây tươi như dưa hấu và cam cũng cung cấp thêm nước và vitamin.", "title_en": "Drinking Enough Water in Hot Weather", "title_vi": "Uống đủ nước khi thời tiết nắng nóng"}, {"id": "hlt4", "station": "BBC", "topic": "Sức khỏe", "level": "Trung cấp · B1-B2", "title": "Giảm đường trong chế độ ăn hằng ngày (Reducing Sugar in Daily Diets)", "sentences": [{"en": "Nutritionists advise reading food labels carefully to spot hidden sugar in drinks and snacks.", "vi": "Các chuyên gia dinh dưỡng khuyên nên đọc kỹ nhãn thực phẩm để phát hiện đường ẩn trong đồ uống và đồ ăn vặt."}, {"en": "Replacing sweet sodas with unsweetened tea or water lowers calorie intake.", "vi": "Thay thế nước ngọt có ga bằng trà không đường hoặc nước lọc giúp giảm lượng calo nạp vào."}, {"en": "Over time, people often find that natural fruits taste sweeter and more satisfying.", "vi": "Theo thời gian, mọi người thường thấy trái cây tự nhiên có vị ngọt và ngon miệng hơn."}], "vocab": [{"w": "nutritionist", "vi": "chuyên gia dinh dưỡng"}, {"w": "food label", "vi": "nhãn thực phẩm"}, {"w": "hidden", "vi": "bị ẩn giấu"}, {"w": "calorie", "vi": "calo"}], "quiz": [{"q": "Why should we read food labels carefully?", "options": ["To spot hidden sugar", "To check the font", "To count colors", "To waste time"], "ans": 0}, {"q": "What can replace sweet sodas?", "options": ["Unsweetened tea or water", "More candy", "Salty soup", "Cake"], "ans": 0}], "text": "Nutritionists advise reading food labels carefully to spot hidden sugar in drinks and snacks. Replacing sweet sodas with unsweetened tea or water lowers calorie intake. Over time, people often find that natural fruits taste sweeter and more satisfying.", "vi": "Các chuyên gia dinh dưỡng khuyên nên đọc kỹ nhãn thực phẩm để phát hiện đường ẩn trong đồ uống và đồ ăn vặt. Thay thế nước ngọt có ga bằng trà không đường hoặc nước lọc giúp giảm lượng calo nạp vào. Theo thời gian, mọi người thường thấy trái cây tự nhiên có vị ngọt và ngon miệng hơn.", "title_en": "Reducing Sugar in Daily Diets", "title_vi": "Giảm đường trong chế độ ăn hằng ngày"}, {"id": "hlt5", "station": "VOA", "topic": "Sức khỏe", "level": "Cơ bản · A2-B1", "title": "Bài tập giãn cơ cho dân văn phòng (Stretching Exercises for Desk Workers)", "sentences": [{"en": "Sitting at a computer for hours can cause neck and back pain.", "vi": "Ngồi trước máy tính hàng giờ có thể gây đau cổ và lưng."}, {"en": "Standing up to stretch every hour relaxes tight muscles and improves blood flow.", "vi": "Đứng dậy vươn vai mỗi giờ giúp thư giãn cơ bị căng và cải thiện lưu thông máu."}, {"en": "Simple eye breaks also reduce strain from looking closely at screens.", "vi": "Những quãng nghỉ ngắn cho mắt cũng giúp giảm mỏi do nhìn gần màn hình."}], "vocab": [{"w": "stretch", "vi": "giãn cơ, vươn vai"}, {"w": "muscle", "vi": "cơ bắp"}, {"w": "blood flow", "vi": "lưu thông máu"}, {"w": "strain", "vi": "sự căng thẳng, mỏi"}], "quiz": [{"q": "What can sitting at a computer for hours cause?", "options": ["Neck and back pain", "Stronger legs", "Better vision", "Faster typing"], "ans": 0}, {"q": "How often should desk workers stand up to stretch?", "options": ["Every hour", "Once a week", "Once a day", "Never"], "ans": 0}], "text": "Sitting at a computer for hours can cause neck and back pain. Standing up to stretch every hour relaxes tight muscles and improves blood flow. Simple eye breaks also reduce strain from looking closely at screens.", "vi": "Ngồi trước máy tính hàng giờ có thể gây đau cổ và lưng. Đứng dậy vươn vai mỗi giờ giúp thư giãn cơ bị căng và cải thiện lưu thông máu. Những quãng nghỉ ngắn cho mắt cũng giúp giảm mỏi do nhìn gần màn hình.", "title_en": "Stretching Exercises for Desk Workers", "title_vi": "Bài tập giãn cơ cho dân văn phòng"}, {"id": "cul1", "station": "VOA", "topic": "Văn hóa", "level": "Cơ bản · A2-B1", "title": "Lễ hội đèn lồng truyền thống thu hút đông đảo người xem (Traditional Lantern Festivals Draw Crowds)", "sentences": [{"en": "Thousands of visitors gather each autumn to admire colorful handmade lanterns.", "vi": "Hàng nghìn du khách tụ họp mỗi mùa thu để chiêm ngưỡng những chiếc đèn lồng thủ công đầy màu sắc."}, {"en": "Families share mooncakes, listen to folk music, and take photos by the river.", "vi": "Các gia đình cùng chia sẻ bánh trung thu, nghe nhạc dân gian và chụp ảnh bên bờ sông."}, {"en": "The festival helps younger generations stay connected to local traditions.", "vi": "Lễ hội giúp thế hệ trẻ duy trì sự gắn kết với truyền thống địa phương."}], "vocab": [{"w": "lantern", "vi": "đèn lồng"}, {"w": "handmade", "vi": "thủ công"}, {"w": "folk music", "vi": "nhạc dân gian"}, {"w": "tradition", "vi": "truyền thống"}], "quiz": [{"q": "What do visitors admire at the festival?", "options": ["Colorful handmade lanterns", "Tall skyscrapers", "Fast cars", "Empty streets"], "ans": 0}, {"q": "Why is the festival important for younger generations?", "options": ["It connects them to local traditions", "It cancels school", "It teaches math", "It lowers rent"], "ans": 0}], "text": "Thousands of visitors gather each autumn to admire colorful handmade lanterns. Families share mooncakes, listen to folk music, and take photos by the river. The festival helps younger generations stay connected to local traditions.", "vi": "Hàng nghìn du khách tụ họp mỗi mùa thu để chiêm ngưỡng những chiếc đèn lồng thủ công đầy màu sắc. Các gia đình cùng chia sẻ bánh trung thu, nghe nhạc dân gian và chụp ảnh bên bờ sông. Lễ hội giúp thế hệ trẻ duy trì sự gắn kết với truyền thống địa phương.", "title_en": "Traditional Lantern Festivals Draw Crowds", "title_vi": "Lễ hội đèn lồng truyền thống thu hút đông đảo người xem"}, {"id": "cul2", "station": "BBC", "topic": "Văn hóa", "level": "Trung cấp · B1-B2", "title": "Bảo tàng mở kho lưu trữ số trực tuyến (Museums Open Digital Archives Online)", "sentences": [{"en": "Major museums are photographing thousands of paintings and sharing them free online.", "vi": "Các bảo tàng lớn đang chụp ảnh hàng nghìn bức tranh và chia sẻ miễn phí trực tuyến."}, {"en": "Students anywhere in the world can now zoom in on fine brushwork and read history notes.", "vi": "Học sinh ở bất cứ đâu trên thế giới nay có thể phóng to từng nét cọ tinh xảo và đọc ghi chú lịch sử."}, {"en": "Curators hope digital access will inspire more people to visit in person.", "vi": "Các giám tuyển hy vọng việc tiếp cận số sẽ truyền cảm hứng cho nhiều người đến tham quan trực tiếp."}], "vocab": [{"w": "archive", "vi": "kho lưu trữ"}, {"w": "brushwork", "vi": "nét cọ"}, {"w": "curator", "vi": "giám tuyển bảo tàng"}, {"w": "inspire", "vi": "truyền cảm hứng"}], "quiz": [{"q": "How are museums sharing paintings?", "options": ["Free online", "Only by mail", "On paper flyers", "Only on TV"], "ans": 0}, {"q": "What do curators hope digital access will do?", "options": ["Inspire more people to visit in person", "Close the buildings", "Sell tickets higher", "Remove paintings"], "ans": 0}], "text": "Major museums are photographing thousands of paintings and sharing them free online. Students anywhere in the world can now zoom in on fine brushwork and read history notes. Curators hope digital access will inspire more people to visit in person.", "vi": "Các bảo tàng lớn đang chụp ảnh hàng nghìn bức tranh và chia sẻ miễn phí trực tuyến. Học sinh ở bất cứ đâu trên thế giới nay có thể phóng to từng nét cọ tinh xảo và đọc ghi chú lịch sử. Các giám tuyển hy vọng việc tiếp cận số sẽ truyền cảm hứng cho nhiều người đến tham quan trực tiếp.", "title_en": "Museums Open Digital Archives Online", "title_vi": "Bảo tàng mở kho lưu trữ số trực tuyến"}, {"id": "cul3", "station": "VOA", "topic": "Văn hóa", "level": "Cơ bản · A2-B1", "title": "Chợ ẩm thực đường phố kể câu chuyện địa phương (Street Food Markets Tell Local Stories)", "sentences": [{"en": "Night markets offer a lively mix of aromas, colors, and friendly conversation.", "vi": "Các khu chợ đêm mang đến sự kết hợp sôi động giữa hương thơm, màu sắc và những cuộc trò chuyện thân thiện."}, {"en": "Many recipes have been passed down inside families for several generations.", "vi": "Nhiều công thức nấu ăn đã được truyền lại trong các gia đình qua nhiều thế hệ."}, {"en": "Travelers say tasting local dishes is one of the best ways to understand a city.", "vi": "Du khách nói rằng thưởng thức món ăn địa phương là một trong những cách tốt nhất để hiểu về một thành phố."}], "vocab": [{"w": "aroma", "vi": "hương thơm"}, {"w": "recipe", "vi": "công thức nấu ăn"}, {"w": "pass down", "vi": "truyền lại"}, {"w": "generation", "vi": "thế hệ"}], "quiz": [{"q": "Where have many recipes been passed down?", "options": ["Inside families for generations", "From textbooks only", "From robots", "From TV ads"], "ans": 0}, {"q": "What is one of the best ways to understand a city?", "options": ["Tasting local dishes", "Staying in the hotel", "Sleeping early", "Skipping markets"], "ans": 0}], "text": "Night markets offer a lively mix of aromas, colors, and friendly conversation. Many recipes have been passed down inside families for several generations. Travelers say tasting local dishes is one of the best ways to understand a city.", "vi": "Các khu chợ đêm mang đến sự kết hợp sôi động giữa hương thơm, màu sắc và những cuộc trò chuyện thân thiện. Nhiều công thức nấu ăn đã được truyền lại trong các gia đình qua nhiều thế hệ. Du khách nói rằng thưởng thức món ăn địa phương là một trong những cách tốt nhất để hiểu về một thành phố.", "title_en": "Street Food Markets Tell Local Stories", "title_vi": "Chợ ẩm thực đường phố kể câu chuyện địa phương"}, {"id": "cul4", "station": "BBC", "topic": "Văn hóa", "level": "Trung cấp · B1-B2", "title": "Hồi sinh nghề thủ công cổ truyền (Reviving Ancient Handicrafts)", "sentences": [{"en": "Young designers are working with village artisans to modernize traditional pottery and weaving.", "vi": "Các nhà thiết kế trẻ đang hợp tác với nghệ nhân làng nghề để hiện đại hóa gốm và dệt truyền thống."}, {"en": "Blending classic patterns with simple modern shapes attracts both local and global buyers.", "vi": "Kết hợp hoa văn cổ điển với kiểu dáng hiện đại đơn giản thu hút cả người mua trong nước và quốc tế."}, {"en": "This partnership brings steady income back to rural craft communities.", "vi": "Sự hợp tác này mang lại thu nhập ổn định cho các cộng đồng làng nghề nông thôn."}], "vocab": [{"w": "artisan", "vi": "nghệ nhân"}, {"w": "pottery", "vi": "đồ gốm"}, {"w": "weaving", "vi": "nghề dệt"}, {"w": "partnership", "vi": "sự hợp tác"}], "quiz": [{"q": "Who are young designers working with?", "options": ["Village artisans", "Bank managers", "Airline pilots", "Football players"], "ans": 0}, {"q": "What does the partnership bring to rural communities?", "options": ["Steady income", "Heavy traffic", "Loud noise", "Higher rent"], "ans": 0}], "text": "Young designers are working with village artisans to modernize traditional pottery and weaving. Blending classic patterns with simple modern shapes attracts both local and global buyers. This partnership brings steady income back to rural craft communities.", "vi": "Các nhà thiết kế trẻ đang hợp tác với nghệ nhân làng nghề để hiện đại hóa gốm và dệt truyền thống. Kết hợp hoa văn cổ điển với kiểu dáng hiện đại đơn giản thu hút cả người mua trong nước và quốc tế. Sự hợp tác này mang lại thu nhập ổn định cho các cộng đồng làng nghề nông thôn.", "title_en": "Reviving Ancient Handicrafts", "title_vi": "Hồi sinh nghề thủ công cổ truyền"}, {"id": "war1", "station": "BBC", "topic": "Chiến sự", "level": "Trung cấp · B1-B2", "title": "Nhà ngoại giao kêu gọi ngừng bắn khẩn cấp (Diplomats Call for Urgent Ceasefire)", "sentences": [{"en": "International mediators met this week to urge both sides to pause fighting immediately.", "vi": "Các nhà hòa giải quốc tế đã họp tuần này để kêu gọi cả hai bên tạm ngừng giao tranh ngay lập tức."}, {"en": "They stressed that safe corridors are needed to deliver food and medicine to civilians.", "vi": "Họ nhấn mạnh rằng cần có các hành lang an toàn để vận chuyển lương thực và thuốc men cho dân thường."}, {"en": "Further peace talks are expected to continue later this month.", "vi": "Các cuộc đàm phán hòa bình tiếp theo dự kiến sẽ diễn ra vào cuối tháng này."}], "vocab": [{"w": "mediator", "vi": "nhà hòa giải"}, {"w": "ceasefire", "vi": "lệnh ngừng bắn"}, {"w": "corridor", "vi": "hành lang"}, {"w": "civilian", "vi": "dân thường"}], "quiz": [{"q": "What did mediators urge both sides to do?", "options": ["Pause fighting immediately", "Increase taxes", "Close airports", "Build stadiums"], "ans": 0}, {"q": "What are safe corridors needed for?", "options": ["Delivering food and medicine to civilians", "Tourism", "Car races", "Shopping"], "ans": 0}], "text": "International mediators met this week to urge both sides to pause fighting immediately. They stressed that safe corridors are needed to deliver food and medicine to civilians. Further peace talks are expected to continue later this month.", "vi": "Các nhà hòa giải quốc tế đã họp tuần này để kêu gọi cả hai bên tạm ngừng giao tranh ngay lập tức. Họ nhấn mạnh rằng cần có các hành lang an toàn để vận chuyển lương thực và thuốc men cho dân thường. Các cuộc đàm phán hòa bình tiếp theo dự kiến sẽ diễn ra vào cuối tháng này.", "title_en": "Diplomats Call for Urgent Ceasefire", "title_vi": "Nhà ngoại giao kêu gọi ngừng bắn khẩn cấp"}, {"id": "war2", "station": "VOA", "topic": "Chiến sự", "level": "Trung cấp · B1", "title": "Các cơ quan cứu trợ hỗ trợ gia đình phải di dời (Aid Agencies Support Displaced Families)", "sentences": [{"en": "Humanitarian groups have set up temporary shelters for families leaving conflict zones.", "vi": "Các nhóm nhân đạo đã dựng nơi trú ẩn tạm thời cho các gia đình rời khỏi vùng xung đột."}, {"en": "Volunteers are distributing clean drinking water, blankets, and basic school supplies for children.", "vi": "Các tình nguyện viên đang phân phát nước sạch, chăn ấm và đồ dùng học tập cơ bản cho trẻ em."}, {"en": "Local schools have also opened extra classrooms to welcome displaced students.", "vi": "Các trường học địa phương cũng đã mở thêm lớp học để đón học sinh di tản."}], "vocab": [{"w": "humanitarian", "vi": "nhân đạo"}, {"w": "shelter", "vi": "nơi trú ẩn"}, {"w": "conflict zone", "vi": "vùng xung đột"}, {"w": "displaced", "vi": "phải di dời"}], "quiz": [{"q": "What are volunteers distributing?", "options": ["Water, blankets, and school supplies", "Luxury cars", "Movie tickets", "Jewelry"], "ans": 0}, {"q": "How are local schools helping?", "options": ["Opening extra classrooms", "Closing early", "Canceling exams", "Selling books"], "ans": 0}], "text": "Humanitarian groups have set up temporary shelters for families leaving conflict zones. Volunteers are distributing clean drinking water, blankets, and basic school supplies for children. Local schools have also opened extra classrooms to welcome displaced students.", "vi": "Các nhóm nhân đạo đã dựng nơi trú ẩn tạm thời cho các gia đình rời khỏi vùng xung đột. Các tình nguyện viên đang phân phát nước sạch, chăn ấm và đồ dùng học tập cơ bản cho trẻ em. Các trường học địa phương cũng đã mở thêm lớp học để đón học sinh di tản.", "title_en": "Aid Agencies Support Displaced Families", "title_vi": "Các cơ quan cứu trợ hỗ trợ gia đình phải di dời"}, {"id": "war3", "station": "BBC", "topic": "Chiến sự", "level": "Trung cấp · B1-B2", "title": "Tái thiết hạ tầng sau xung đột (Rebuilding Infrastructure After Conflict)", "sentences": [{"en": "Engineers have begun repairing damaged bridges, power lines, and water pipes.", "vi": "Các kỹ sư đã bắt đầu sửa chữa cầu đường, đường dây điện và đường ống nước bị hư hại."}, {"en": "Restoring electricity is the top priority so hospitals and homes can function again.", "vi": "Khôi phục điện là ưu tiên hàng đầu để bệnh viện và nhà dân có thể hoạt động trở lại."}, {"en": "International donors pledged funding to help complete the repairs over the coming year.", "vi": "Các nhà tài trợ quốc tế đã cam kết nguồn vốn để hoàn thành việc sửa chữa trong năm tới."}], "vocab": [{"w": "infrastructure", "vi": "cơ sở hạ tầng"}, {"w": "restore", "vi": "khôi phục"}, {"w": "priority", "vi": "ưu tiên"}, {"w": "pledge", "vi": "cam kết"}], "quiz": [{"q": "What is the top priority in rebuilding?", "options": ["Restoring electricity", "Painting walls", "Opening malls", "Planting flowers"], "ans": 0}, {"q": "Who pledged funding for the repairs?", "options": ["International donors", "Local tourists", "Sports clubs", "Musicians"], "ans": 0}], "text": "Engineers have begun repairing damaged bridges, power lines, and water pipes. Restoring electricity is the top priority so hospitals and homes can function again. International donors pledged funding to help complete the repairs over the coming year.", "vi": "Các kỹ sư đã bắt đầu sửa chữa cầu đường, đường dây điện và đường ống nước bị hư hại. Khôi phục điện là ưu tiên hàng đầu để bệnh viện và nhà dân có thể hoạt động trở lại. Các nhà tài trợ quốc tế đã cam kết nguồn vốn để hoàn thành việc sửa chữa trong năm tới.", "title_en": "Rebuilding Infrastructure After Conflict", "title_vi": "Tái thiết hạ tầng sau xung đột"}, {"id": "war4", "station": "VOA", "topic": "Chiến sự", "level": "Trung cấp · B1", "title": "Lãnh đạo toàn cầu thảo luận sứ mệnh gìn giữ hòa bình (Global Leaders Discuss Peacekeeping Missions)", "sentences": [{"en": "Leaders met at the United Nations to review ongoing peacekeeping efforts around the world.", "vi": "Các nhà lãnh đạo đã họp tại Liên Hợp Quốc để đánh giá các nỗ lực gìn giữ hòa bình đang diễn ra trên thế giới."}, {"en": "Speakers highlighted the importance of dialogue and mutual respect between nations.", "vi": "Các diễn giả nhấn mạnh tầm quan trọng của đối thoại và sự tôn trọng lẫn nhau giữa các quốc gia."}, {"en": "Member countries agreed to improve training for personnel working in the field.", "vi": "Các nước thành viên đồng ý nâng cao chất lượng huấn luyện cho lực lượng làm việc tại thực địa."}], "vocab": [{"w": "peacekeeping", "vi": "gìn giữ hòa bình"}, {"w": "dialogue", "vi": "đối thoại"}, {"w": "mutual respect", "vi": "sự tôn trọng lẫn nhau"}, {"w": "personnel", "vi": "nhân sự, lực lượng"}], "quiz": [{"q": "Where did the leaders meet?", "options": ["At the United Nations", "At a stadium", "In a library", "At a beach"], "ans": 0}, {"q": "What did member countries agree to improve?", "options": ["Training for field personnel", "Road speeds", "Food menus", "Hotel prices"], "ans": 0}], "text": "Leaders met at the United Nations to review ongoing peacekeeping efforts around the world. Speakers highlighted the importance of dialogue and mutual respect between nations. Member countries agreed to improve training for personnel working in the field.", "vi": "Các nhà lãnh đạo đã họp tại Liên Hợp Quốc để đánh giá các nỗ lực gìn giữ hòa bình đang diễn ra trên thế giới. Các diễn giả nhấn mạnh tầm quan trọng của đối thoại và sự tôn trọng lẫn nhau giữa các quốc gia. Các nước thành viên đồng ý nâng cao chất lượng huấn luyện cho lực lượng làm việc tại thực địa.", "title_en": "Global Leaders Discuss Peacekeeping Missions", "title_vi": "Lãnh đạo toàn cầu thảo luận sứ mệnh gìn giữ hòa bình"}, {"id": "dis1", "station": "VOA", "topic": "Thiên tai", "level": "Cơ bản · A2-B1", "title": "Thị trấn ven biển chuẩn bị ứng phó bão lớn (Coastal Towns Prepare for Strong Typhoon)", "sentences": [{"en": "Weather officials warned coastal communities to secure roofs and fishing boats before the storm.", "vi": "Cơ quan khí tượng cảnh báo cộng đồng ven biển gia cố mái nhà và tàu cá trước cơn bão."}, {"en": "Emergency shelters have been opened at schools and community halls.", "vi": "Các điểm trú ẩn khẩn cấp đã được mở tại trường học và nhà văn hóa."}, {"en": "Residents are advised to keep flashlights, water, and radios ready.", "vi": "Người dân được khuyên chuẩn bị sẵn đèn pin, nước uống và đài radio."}], "vocab": [{"w": "typhoon", "vi": "bão lớn"}, {"w": "secure", "vi": "gia cố, giữ chặt"}, {"w": "shelter", "vi": "nơi trú ẩn"}, {"w": "flashlight", "vi": "đèn pin"}], "quiz": [{"q": "Where have emergency shelters been opened?", "options": ["Schools and community halls", "Airports", "Parks", "Markets"], "ans": 0}, {"q": "What should residents keep ready?", "options": ["Flashlights, water, and radios", "Bicycles", "Paint", "Suitcases"], "ans": 0}], "text": "Weather officials warned coastal communities to secure roofs and fishing boats before the storm. Emergency shelters have been opened at schools and community halls. Residents are advised to keep flashlights, water, and radios ready.", "vi": "Cơ quan khí tượng cảnh báo cộng đồng ven biển gia cố mái nhà và tàu cá trước cơn bão. Các điểm trú ẩn khẩn cấp đã được mở tại trường học và nhà văn hóa. Người dân được khuyên chuẩn bị sẵn đèn pin, nước uống và đài radio.", "title_en": "Coastal Towns Prepare for Strong Typhoon", "title_vi": "Thị trấn ven biển chuẩn bị ứng phó bão lớn"}, {"id": "dis2", "station": "BBC", "topic": "Thiên tai", "level": "Trung cấp · B1-B2", "title": "Mưa lớn gây ra lũ quét (Heavy Rainfall Triggers Flash Floods)", "sentences": [{"en": "Several hours of intense rain caused rivers to overflow into nearby streets.", "vi": "Nhiều giờ mưa lớn dữ dội đã khiến sông ngòi tràn nước vào các con phố lân cận."}, {"en": "Rescue teams used boats to move stranded residents to higher ground safely.", "vi": "Các đội cứu hộ đã dùng thuyền đưa người dân mắc kẹt lên vùng đất cao an toàn."}, {"en": "Forecasters expect the water levels to fall once the rain stops overnight.", "vi": "Các nhà dự báo cho biết mực nước sẽ rút khi mưa ngừng qua đêm."}], "vocab": [{"w": "flash flood", "vi": "lũ quét"}, {"w": "overflow", "vi": "tràn bờ"}, {"w": "stranded", "vi": "bị mắc kẹt"}, {"w": "higher ground", "vi": "vùng đất cao"}], "quiz": [{"q": "What did rescue teams use to move residents?", "options": ["Boats", "Trains", "Planes", "Bikes"], "ans": 0}, {"q": "When are water levels expected to fall?", "options": ["Once the rain stops overnight", "Next year", "Never", "In two weeks"], "ans": 0}], "text": "Several hours of intense rain caused rivers to overflow into nearby streets. Rescue teams used boats to move stranded residents to higher ground safely. Forecasters expect the water levels to fall once the rain stops overnight.", "vi": "Nhiều giờ mưa lớn dữ dội đã khiến sông ngòi tràn nước vào các con phố lân cận. Các đội cứu hộ đã dùng thuyền đưa người dân mắc kẹt lên vùng đất cao an toàn. Các nhà dự báo cho biết mực nước sẽ rút khi mưa ngừng qua đêm.", "title_en": "Heavy Rainfall Triggers Flash Floods", "title_vi": "Mưa lớn gây ra lũ quét"}, {"id": "dis3", "station": "VOA", "topic": "Thiên tai", "level": "Trung cấp · B1", "title": "Hệ thống cảnh báo sớm cứu sống nhiều người (Early Warning Systems Save Lives)", "sentences": [{"en": "New text alert systems send earthquake and tsunami warnings directly to mobile phones.", "vi": "Hệ thống cảnh báo qua tin nhắn mới gửi cảnh báo động đất và sóng thần trực tiếp đến điện thoại di động."}, {"en": "Even a few extra seconds allow people to take cover or move away from the coast.", "vi": "Ngay cả vài giây quý giá cũng giúp mọi người tìm nơi trú ẩn hoặc di chuyển khỏi bờ biển."}, {"en": "Regular safety drills teach students how to respond calmly during emergencies.", "vi": "Các buổi diễn tập an toàn định kỳ dạy học sinh cách phản ứng bình tĩnh khi khẩn cấp."}], "vocab": [{"w": "early warning", "vi": "cảnh báo sớm"}, {"w": "take cover", "vi": "tìm nơi trú ẩn"}, {"w": "drill", "vi": "diễn tập"}, {"w": "calmly", "vi": "bình tĩnh"}], "quiz": [{"q": "Where do the new alert systems send warnings?", "options": ["Directly to mobile phones", "By postcard", "Through newspapers", "At libraries"], "ans": 0}, {"q": "What do safety drills teach students?", "options": ["To respond calmly", "To run wildly", "To ignore alarms", "To stay outdoors"], "ans": 0}], "text": "New text alert systems send earthquake and tsunami warnings directly to mobile phones. Even a few extra seconds allow people to take cover or move away from the coast. Regular safety drills teach students how to respond calmly during emergencies.", "vi": "Hệ thống cảnh báo qua tin nhắn mới gửi cảnh báo động đất và sóng thần trực tiếp đến điện thoại di động. Ngay cả vài giây quý giá cũng giúp mọi người tìm nơi trú ẩn hoặc di chuyển khỏi bờ biển. Các buổi diễn tập an toàn định kỳ dạy học sinh cách phản ứng bình tĩnh khi khẩn cấp.", "title_en": "Early Warning Systems Save Lives", "title_vi": "Hệ thống cảnh báo sớm cứu sống nhiều người"}, {"id": "dis4", "station": "BBC", "topic": "Thiên tai", "level": "Trung cấp · B1-B2", "title": "Lính cứu hỏa chiến đấu với cháy rừng mùa hè (Firefighters Battle Summer Wildfires)", "sentences": [{"en": "Dry winds and high heat have helped wildfires spread across forested hills.", "vi": "Gió khô và nắng nóng cao đã khiến cháy rừng lan rộng qua các ngọn đồi có rừng."}, {"en": "Hundreds of firefighters and water-dropping aircraft are working around the clock.", "vi": "Hàng trăm lính cứu hỏa và máy bay thả nước đang làm việc suốt ngày đêm."}, {"en": "Authorities urged campers to avoid lighting open fires during dry weather.", "vi": "Nhà chức trách kêu gọi người cắm trại tránh đốt lửa ngoài trời trong thời tiết khô hanh."}], "vocab": [{"w": "wildfire", "vi": "cháy rừng"}, {"w": "spread", "vi": "lan rộng"}, {"w": "around the clock", "vi": "suốt ngày đêm"}, {"w": "urge", "vi": "kêu gọi"}], "quiz": [{"q": "What helped the wildfires spread?", "options": ["Dry winds and high heat", "Heavy snow", "Strong floods", "Cold nights"], "ans": 0}, {"q": "What should campers avoid during dry weather?", "options": ["Lighting open fires", "Drinking water", "Bringing tents", "Taking photos"], "ans": 0}], "text": "Dry winds and high heat have helped wildfires spread across forested hills. Hundreds of firefighters and water-dropping aircraft are working around the clock. Authorities urged campers to avoid lighting open fires during dry weather.", "vi": "Gió khô và nắng nóng cao đã khiến cháy rừng lan rộng qua các ngọn đồi có rừng. Hàng trăm lính cứu hỏa và máy bay thả nước đang làm việc suốt ngày đêm. Nhà chức trách kêu gọi người cắm trại tránh đốt lửa ngoài trời trong thời tiết khô hanh.", "title_en": "Firefighters Battle Summer Wildfires", "title_vi": "Lính cứu hỏa chiến đấu với cháy rừng mùa hè"}, {"id": "cli1", "station": "BBC", "topic": "Khí hậu", "level": "Trung cấp · B1-B2", "title": "Dự án tái trồng rừng hấp thụ khí carbon (Reforestation Projects Absorb Carbon)", "sentences": [{"en": "Communities around the world are planting millions of native trees on degraded land.", "vi": "Các cộng đồng trên thế giới đang trồng hàng triệu cây bản địa trên đất bị suy thoái."}, {"en": "Forests act like natural sponges that absorb carbon dioxide and protect soil from erosion.", "vi": "Rừng hoạt động như những miếng bọt biển tự nhiên hấp thụ khí CO2 và bảo vệ đất khỏi xói mòn."}, {"en": "Local farmers also benefit from cleaner air and steadier groundwater.", "vi": "Nông dân địa phương cũng hưởng lợi từ không khí trong lành và nguồn nước ngầm ổn định hơn."}], "vocab": [{"w": "reforestation", "vi": "tái trồng rừng"}, {"w": "native tree", "vi": "cây bản địa"}, {"w": "absorb", "vi": "hấp thụ"}, {"w": "erosion", "vi": "xói mòn"}], "quiz": [{"q": "What do forests protect soil from?", "options": ["Erosion", "Sunlight", "Grass", "Animals"], "ans": 0}, {"q": "How do local farmers benefit?", "options": ["Cleaner air and steadier groundwater", "Less rain", "Hotter summers", "Dry wells"], "ans": 0}], "text": "Communities around the world are planting millions of native trees on degraded land. Forests act like natural sponges that absorb carbon dioxide and protect soil from erosion. Local farmers also benefit from cleaner air and steadier groundwater.", "vi": "Các cộng đồng trên thế giới đang trồng hàng triệu cây bản địa trên đất bị suy thoái. Rừng hoạt động như những miếng bọt biển tự nhiên hấp thụ khí CO2 và bảo vệ đất khỏi xói mòn. Nông dân địa phương cũng hưởng lợi từ không khí trong lành và nguồn nước ngầm ổn định hơn.", "title_en": "Reforestation Projects Absorb Carbon", "title_vi": "Dự án tái trồng rừng hấp thụ khí carbon"}, {"id": "cli2", "station": "VOA", "topic": "Khí hậu", "level": "Cơ bản · A2-B1", "title": "Nông dân thích nghi với sự thay đổi mùa vụ (Farmers Adapt to Changing Seasons)", "sentences": [{"en": "Rising temperatures have made rainfall less predictable in many farming areas.", "vi": "Nhiệt độ tăng khiến lượng mưa trở nên khó dự đoán hơn ở nhiều vùng nông nghiệp."}, {"en": "Growers are testing drought-resistant rice and using drip irrigation to save water.", "vi": "Người trồng đang thử nghiệm giống lúa chịu hạn và dùng tưới nhỏ giọt để tiết kiệm nước."}, {"en": "Agricultural advisors say sharing local weather data helps farmers plan better.", "vi": "Các cố vấn nông nghiệp cho biết việc chia sẻ dữ liệu thời tiết địa phương giúp nông dân lên kế hoạch tốt hơn."}], "vocab": [{"w": "predictable", "vi": "có thể dự đoán"}, {"w": "drought-resistant", "vi": "chịu hạn"}, {"w": "drip irrigation", "vi": "tưới nhỏ giọt"}, {"w": "advisor", "vi": "cố vấn"}], "quiz": [{"q": "What helps farmers save water?", "options": ["Drip irrigation", "Flooding fields", "Removing shade", "Burning straw"], "ans": 0}, {"q": "What helps farmers plan better?", "options": ["Sharing local weather data", "Guessing randomly", "Ignoring forecasts", "Planting late"], "ans": 0}], "text": "Rising temperatures have made rainfall less predictable in many farming areas. Growers are testing drought-resistant rice and using drip irrigation to save water. Agricultural advisors say sharing local weather data helps farmers plan better.", "vi": "Nhiệt độ tăng khiến lượng mưa trở nên khó dự đoán hơn ở nhiều vùng nông nghiệp. Người trồng đang thử nghiệm giống lúa chịu hạn và dùng tưới nhỏ giọt để tiết kiệm nước. Các cố vấn nông nghiệp cho biết việc chia sẻ dữ liệu thời tiết địa phương giúp nông dân lên kế hoạch tốt hơn.", "title_en": "Farmers Adapt to Changing Seasons", "title_vi": "Nông dân thích nghi với sự thay đổi mùa vụ"}, {"id": "cli3", "station": "BBC", "topic": "Khí hậu", "level": "Trung cấp · B1-B2", "title": "Đợt nắng nóng buộc các thành phố làm mát đường phố (Heatwaves Push Cities to Cool Streets)", "sentences": [{"en": "Urban architects are painting rooftops white to reflect sunlight and reduce indoor heat.", "vi": "Các kiến trúc sư đô thị đang sơn trắng mái nhà để phản xạ ánh nắng và giảm nhiệt trong nhà."}, {"en": "Shaded walkways and public water fountains are also being added near bus stops.", "vi": "Lối đi có bóng râm và vòi nước uống công cộng cũng được lắp thêm gần trạm xe buýt."}, {"en": "Health teams say these simple measures protect older adults during summer peaks.", "vi": "Các đội y tế nói rằng những biện pháp đơn giản này bảo vệ người cao tuổi trong đỉnh điểm mùa hè."}], "vocab": [{"w": "heatwave", "vi": "đợt nắng nóng"}, {"w": "reflect", "vi": "phản xạ"}, {"w": "shaded", "vi": "có bóng râm"}, {"w": "measure", "vi": "biện pháp"}], "quiz": [{"q": "Why are rooftops being painted white?", "options": ["To reflect sunlight and reduce heat", "To look dark", "To attract rain", "To block wind"], "ans": 0}, {"q": "Who do these measures especially protect?", "options": ["Older adults", "Pilots", "Tourists only", "Athletes only"], "ans": 0}], "text": "Urban architects are painting rooftops white to reflect sunlight and reduce indoor heat. Shaded walkways and public water fountains are also being added near bus stops. Health teams say these simple measures protect older adults during summer peaks.", "vi": "Các kiến trúc sư đô thị đang sơn trắng mái nhà để phản xạ ánh nắng và giảm nhiệt trong nhà. Lối đi có bóng râm và vòi nước uống công cộng cũng được lắp thêm gần trạm xe buýt. Các đội y tế nói rằng những biện pháp đơn giản này bảo vệ người cao tuổi trong đỉnh điểm mùa hè.", "title_en": "Heatwaves Push Cities to Cool Streets", "title_vi": "Đợt nắng nóng buộc các thành phố làm mát đường phố"}, {"id": "cli4", "station": "VOA", "topic": "Khí hậu", "level": "Cơ bản · A2-B1", "title": "Chương trình tái chế giảm rác thải chôn lấp (Recycling Programs Cut Landfill Waste)", "sentences": [{"en": "Neighborhoods that sort paper, glass, and plastic at home send far less trash to landfills.", "vi": "Các khu dân cư phân loại giấy, thủy tinh và nhựa tại nhà đưa ít rác hơn nhiều ra bãi rác."}, {"en": "Composting kitchen scraps turns food waste into rich soil for community gardens.", "vi": "Ủ phân từ thức ăn thừa biến rác thực phẩm thành đất màu mỡ cho vườn cộng đồng."}, {"en": "Schools are teaching students simple ways to reuse bottles and bags.", "vi": "Các trường học đang dạy học sinh những cách đơn giản để tái sử dụng chai và túi."}], "vocab": [{"w": "landfill", "vi": "bãi rác"}, {"w": "sort", "vi": "phân loại"}, {"w": "compost", "vi": "ủ phân hữu cơ"}, {"w": "reuse", "vi": "tái sử dụng"}], "quiz": [{"q": "What does composting kitchen scraps create?", "options": ["Rich soil", "Plastic bags", "Glass bottles", "Smoke"], "ans": 0}, {"q": "What do schools teach students to reuse?", "options": ["Bottles and bags", "Old exams", "Broken chalk", "Shoes"], "ans": 0}], "text": "Neighborhoods that sort paper, glass, and plastic at home send far less trash to landfills. Composting kitchen scraps turns food waste into rich soil for community gardens. Schools are teaching students simple ways to reuse bottles and bags.", "vi": "Các khu dân cư phân loại giấy, thủy tinh và nhựa tại nhà đưa ít rác hơn nhiều ra bãi rác. Ủ phân từ thức ăn thừa biến rác thực phẩm thành đất màu mỡ cho vườn cộng đồng. Các trường học đang dạy học sinh những cách đơn giản để tái sử dụng chai và túi.", "title_en": "Recycling Programs Cut Landfill Waste", "title_vi": "Chương trình tái chế giảm rác thải chôn lấp"}, {"id": "ftb1", "station": "BBC", "topic": "Bóng đá", "level": "Cơ bản · A2-B1", "title": "Bàn thắng muộn ấn định chiến thắng kịch tính (Late Goal Seals Dramatic Victory)", "sentences": [{"en": "The home team scored a thrilling goal in the final minute to win two to one.", "vi": "Đội chủ nhà đã ghi một bàn thắng kịch tính ở phút cuối để giành chiến thắng 2-1."}, {"en": "Thousands of fans jumped to their feet and cheered loudly around the stadium.", "vi": "Hàng nghìn cổ động viên đứng bật dậy và reo hò vang dội khắp sân vận động."}, {"en": "The coach praised the players for staying focused until the very last whistle.", "vi": "Huấn luyện viên ca ngợi các cầu thủ vì đã giữ sự tập trung đến tiếng còi mãn cuộc."}], "vocab": [{"w": "thrilling", "vi": "kịch tính, hồi hộp"}, {"w": "cheer", "vi": "reo hò"}, {"w": "praise", "vi": "ca ngợi"}, {"w": "whistle", "vi": "tiếng còi"}], "quiz": [{"q": "What was the final score?", "options": ["Two to one", "Zero to zero", "Five to nil", "One to three"], "ans": 0}, {"q": "What did the coach praise the players for?", "options": ["Staying focused until the last whistle", "Leaving early", "Arguing with fans", "Playing slowly"], "ans": 0}], "text": "The home team scored a thrilling goal in the final minute to win two to one. Thousands of fans jumped to their feet and cheered loudly around the stadium. The coach praised the players for staying focused until the very last whistle.", "vi": "Đội chủ nhà đã ghi một bàn thắng kịch tính ở phút cuối để giành chiến thắng 2-1. Hàng nghìn cổ động viên đứng bật dậy và reo hò vang dội khắp sân vận động. Huấn luyện viên ca ngợi các cầu thủ vì đã giữ sự tập trung đến tiếng còi mãn cuộc.", "title_en": "Late Goal Seals Dramatic Victory", "title_vi": "Bàn thắng muộn ấn định chiến thắng kịch tính"}, {"id": "ftb2", "station": "VOA", "topic": "Bóng đá", "level": "Cơ bản · A2-B1", "title": "Học viện trẻ đào tạo các ngôi sao tương lai (Youth Academies Train Future Stars)", "sentences": [{"en": "Young players join football academies to improve passing, speed, and teamwork.", "vi": "Các cầu thủ trẻ gia nhập học viện bóng đá để cải thiện khả năng chuyền bóng, tốc độ và tinh thần đồng đội."}, {"en": "Coaches remind teenagers that regular schooling is just as important as training.", "vi": "Các huấn luyện viên nhắc nhở thanh thiếu niên rằng việc học văn hóa quan trọng ngang với tập luyện."}, {"en": "Many national team captains started their careers at small local clubs.", "vi": "Nhiều đội trưởng đội tuyển quốc gia đã bắt đầu sự nghiệp ở các câu lạc bộ địa phương nhỏ."}], "vocab": [{"w": "academy", "vi": "học viện"}, {"w": "teamwork", "vi": "tinh thần đồng đội"}, {"w": "captain", "vi": "đội trưởng"}, {"w": "career", "vi": "sự nghiệp"}], "quiz": [{"q": "What do young players improve at academies?", "options": ["Passing, speed, and teamwork", "Cooking", "Driving", "Singing"], "ans": 0}, {"q": "What else do coaches say is just as important?", "options": ["Regular schooling", "Video games", "Staying up late", "Buying shoes"], "ans": 0}], "text": "Young players join football academies to improve passing, speed, and teamwork. Coaches remind teenagers that regular schooling is just as important as training. Many national team captains started their careers at small local clubs.", "vi": "Các cầu thủ trẻ gia nhập học viện bóng đá để cải thiện khả năng chuyền bóng, tốc độ và tinh thần đồng đội. Các huấn luyện viên nhắc nhở thanh thiếu niên rằng việc học văn hóa quan trọng ngang với tập luyện. Nhiều đội trưởng đội tuyển quốc gia đã bắt đầu sự nghiệp ở các câu lạc bộ địa phương nhỏ.", "title_en": "Youth Academies Train Future Stars", "title_vi": "Học viện trẻ đào tạo các ngôi sao tương lai"}, {"id": "ftb3", "station": "BBC", "topic": "Bóng đá", "level": "Trung cấp · B1-B2", "title": "Công nghệ video hỗ trợ trọng tài (Video Technology Assists Referees)", "sentences": [{"en": "Modern leagues use video replays to check offside calls and penalty decisions.", "vi": "Các giải đấu hiện đại sử dụng video xem lại để kiểm tra lỗi việt vị và quyết định phạt đền."}, {"en": "Supporters say the system reduces major mistakes in crucial matches.", "vi": "Những người ủng hộ nói rằng hệ thống giúp giảm các sai sót lớn trong những trận đấu quan trọng."}, {"en": "However, officials are working to speed up reviews so games keep flowing smoothly.", "vi": "Tuy nhiên, các trọng tài đang cố gắng rút ngắn thời gian xem lại để trận đấu diễn ra mượt mà."}], "vocab": [{"w": "referee", "vi": "trọng tài"}, {"w": "offside", "vi": "việt vị"}, {"w": "penalty", "vi": "phạt đền"}, {"w": "crucial", "vi": "quan trọng, then chốt"}], "quiz": [{"q": "What does video technology check?", "options": ["Offside calls and penalty decisions", "Ticket prices", "Weather reports", "Food quality"], "ans": 0}, {"q": "Why do officials want to speed up reviews?", "options": ["So games keep flowing smoothly", "To end matches early", "To skip goals", "To play in the dark"], "ans": 0}], "text": "Modern leagues use video replays to check offside calls and penalty decisions. Supporters say the system reduces major mistakes in crucial matches. However, officials are working to speed up reviews so games keep flowing smoothly.", "vi": "Các giải đấu hiện đại sử dụng video xem lại để kiểm tra lỗi việt vị và quyết định phạt đền. Những người ủng hộ nói rằng hệ thống giúp giảm các sai sót lớn trong những trận đấu quan trọng. Tuy nhiên, các trọng tài đang cố gắng rút ngắn thời gian xem lại để trận đấu diễn ra mượt mà.", "title_en": "Video Technology Assists Referees", "title_vi": "Công nghệ video hỗ trợ trọng tài"}, {"id": "ftb4", "station": "VOA", "topic": "Bóng đá", "level": "Cơ bản · A2-B1", "title": "Bóng đá nữ thu hút lượng khán giả kỷ lục (Women's Football Gains Record Crowds)", "sentences": [{"en": "Attendance at women's football matches has grown rapidly over the past few years.", "vi": "Lượng khán giả đến sân xem bóng đá nữ đã tăng nhanh chóng trong vài năm qua."}, {"en": "More television channels are broadcasting the games live to millions of homes.", "vi": "Ngày càng nhiều kênh truyền hình phát sóng trực tiếp các trận đấu đến hàng triệu gia đình."}, {"en": "Young girls now see professional athletes as inspiring role models.", "vi": "Các bé gái giờ đây coi các nữ vận động viên chuyên nghiệp là những hình mẫu truyền cảm hứng."}], "vocab": [{"w": "attendance", "vi": "lượng khán giả tham dự"}, {"w": "broadcast", "vi": "phát sóng"}, {"w": "athlete", "vi": "vận động viên"}, {"w": "role model", "vi": "hình mẫu lý tưởng"}], "quiz": [{"q": "What has grown rapidly in women's football?", "options": ["Match attendance", "Ticket cancellations", "Injuries", "Rain delays"], "ans": 0}, {"q": "How are more channels showing the games?", "options": ["Live to millions of homes", "Only in black and white", "Once a year", "By radio only"], "ans": 0}], "text": "Attendance at women's football matches has grown rapidly over the past few years. More television channels are broadcasting the games live to millions of homes. Young girls now see professional athletes as inspiring role models.", "vi": "Lượng khán giả đến sân xem bóng đá nữ đã tăng nhanh chóng trong vài năm qua. Ngày càng nhiều kênh truyền hình phát sóng trực tiếp các trận đấu đến hàng triệu gia đình. Các bé gái giờ đây coi các nữ vận động viên chuyên nghiệp là những hình mẫu truyền cảm hứng.", "title_en": "Women's Football Gains Record Crowds", "title_vi": "Bóng đá nữ thu hút lượng khán giả kỷ lục"}, {"id": "mus1", "station": "VOA", "topic": "Âm nhạc", "level": "Cơ bản · A2-B1", "title": "Học nhạc cụ rèn luyện tính kiên nhẫn (Learning an Instrument Builds Patience)", "sentences": [{"en": "Music teachers say practicing guitar or piano for twenty minutes a day brings steady progress.", "vi": "Giáo viên âm nhạc nói rằng tập guitar hoặc piano hai mươi phút mỗi ngày mang lại sự tiến bộ đều đặn."}, {"en": "Playing songs improves memory, listening skills, and hand coordination.", "vi": "Chơi nhạc giúp cải thiện trí nhớ, kỹ năng nghe và sự phối hợp tay."}, {"en": "Many adults are taking up music lessons simply to relax after work.", "vi": "Nhiều người lớn đang bắt đầu học nhạc đơn giản để thư giãn sau giờ làm."}], "vocab": [{"w": "instrument", "vi": "nhạc cụ"}, {"w": "steady progress", "vi": "tiến bộ đều đặn"}, {"w": "coordination", "vi": "sự phối hợp"}, {"w": "relax", "vi": "thư giãn"}], "quiz": [{"q": "How much daily practice brings steady progress?", "options": ["Twenty minutes", "Five hours", "Two minutes", "Once a month"], "ans": 0}, {"q": "Why are many adults taking music lessons?", "options": ["To relax after work", "To become famous overnight", "To avoid friends", "To work longer"], "ans": 0}], "text": "Music teachers say practicing guitar or piano for twenty minutes a day brings steady progress. Playing songs improves memory, listening skills, and hand coordination. Many adults are taking up music lessons simply to relax after work.", "vi": "Giáo viên âm nhạc nói rằng tập guitar hoặc piano hai mươi phút mỗi ngày mang lại sự tiến bộ đều đặn. Chơi nhạc giúp cải thiện trí nhớ, kỹ năng nghe và sự phối hợp tay. Nhiều người lớn đang bắt đầu học nhạc đơn giản để thư giãn sau giờ làm.", "title_en": "Learning an Instrument Builds Patience", "title_vi": "Học nhạc cụ rèn luyện tính kiên nhẫn"}, {"id": "mus2", "station": "BBC", "topic": "Âm nhạc", "level": "Trung cấp · B1-B2", "title": "Hòa nhạc mùa hè ngoài trời trở lại công viên (Outdoor Summer Concerts Return to Parks)", "sentences": [{"en": "Free weekend concerts are bringing orchestras and acoustic bands back to city parks.", "vi": "Các buổi hòa nhạc miễn phí cuối tuần đang đưa dàn nhạc giao hưởng và ban nhạc acoustic trở lại công viên thành phố."}, {"en": "Families bring picnic blankets and enjoy live melodies under the evening sky.", "vi": "Các gia đình mang theo thảm dã ngoại và thưởng thức những giai điệu sống động dưới bầu trời tối."}, {"en": "Organizers say live music creates a warm sense of community.", "vi": "Ban tổ chức cho biết âm nhạc trực tiếp tạo nên cảm giác gắn kết cộng đồng ấm áp."}], "vocab": [{"w": "orchestra", "vi": "dàn nhạc"}, {"w": "melody", "vi": "giai điệu"}, {"w": "picnic blanket", "vi": "thảm dã ngoại"}, {"w": "community", "vi": "cộng đồng"}], "quiz": [{"q": "Where are the free weekend concerts held?", "options": ["In city parks", "At airports", "Inside banks", "On highways"], "ans": 0}, {"q": "What does live music create according to organizers?", "options": ["A warm sense of community", "Loud traffic", "Higher taxes", "Bad weather"], "ans": 0}], "text": "Free weekend concerts are bringing orchestras and acoustic bands back to city parks. Families bring picnic blankets and enjoy live melodies under the evening sky. Organizers say live music creates a warm sense of community.", "vi": "Các buổi hòa nhạc miễn phí cuối tuần đang đưa dàn nhạc giao hưởng và ban nhạc acoustic trở lại công viên thành phố. Các gia đình mang theo thảm dã ngoại và thưởng thức những giai điệu sống động dưới bầu trời tối. Ban tổ chức cho biết âm nhạc trực tiếp tạo nên cảm giác gắn kết cộng đồng ấm áp.", "title_en": "Outdoor Summer Concerts Return to Parks", "title_vi": "Hòa nhạc mùa hè ngoài trời trở lại công viên"}, {"id": "mus3", "station": "VOA", "topic": "Âm nhạc", "level": "Cơ bản · A2-B1", "title": "Ca hát giúp cải thiện phát âm tiếng Anh (Singing Helps Improve English Pronunciation)", "sentences": [{"en": "Language learners often practice English by singing along to slow, clear songs.", "vi": "Người học ngoại ngữ thường luyện tiếng Anh bằng cách hát theo những bài hát chậm và rõ lời."}, {"en": "Rhythm and rhyme make it easier to remember natural stress and connected speech.", "vi": "Nhịp điệu và vần giúp dễ nhớ trọng âm tự nhiên và cách nối âm."}, {"en": "Repeating favorite choruses also boosts confidence when speaking aloud.", "vi": "Lặp lại điệp khúc yêu thích cũng tăng sự tự tin khi nói thành tiếng."}], "vocab": [{"w": "rhythm", "vi": "nhịp điệu"}, {"w": "rhyme", "vi": "vần điệu"}, {"w": "connected speech", "vi": "nối âm"}, {"w": "chorus", "vi": "điệp khúc"}], "quiz": [{"q": "What kinds of songs are good for practicing English?", "options": ["Slow, clear songs", "Very fast rap only", "Songs with no words", "Loud drums"], "ans": 0}, {"q": "What do rhythm and rhyme help learners remember?", "options": ["Natural stress and connected speech", "Math formulas", "Bus numbers", "Dates"], "ans": 0}], "text": "Language learners often practice English by singing along to slow, clear songs. Rhythm and rhyme make it easier to remember natural stress and connected speech. Repeating favorite choruses also boosts confidence when speaking aloud.", "vi": "Người học ngoại ngữ thường luyện tiếng Anh bằng cách hát theo những bài hát chậm và rõ lời. Nhịp điệu và vần giúp dễ nhớ trọng âm tự nhiên và cách nối âm. Lặp lại điệp khúc yêu thích cũng tăng sự tự tin khi nói thành tiếng.", "title_en": "Singing Helps Improve English Pronunciation", "title_vi": "Ca hát giúp cải thiện phát âm tiếng Anh"}, {"id": "mus4", "station": "BBC", "topic": "Âm nhạc", "level": "Trung cấp · B1-B2", "title": "Đĩa than trở lại đầy bất ngờ (Vinyl Records Enjoy a Surprising Comeback)", "sentences": [{"en": "Even in the age of streaming, music fans are buying more classic vinyl records.", "vi": "Ngay cả trong thời đại nghe nhạc trực tuyến, người hâm mộ vẫn mua nhiều đĩa than cổ điển hơn."}, {"en": "Listeners enjoy holding the large album artwork and playing a full record from start to finish.", "vi": "Người nghe thích cầm bìa album cỡ lớn và phát trọn vẹn một đĩa từ đầu đến cuối."}, {"en": "Independent record shops say young buyers make up a growing share of customers.", "vi": "Các cửa hàng đĩa độc lập cho biết người mua trẻ chiếm tỷ lệ ngày càng lớn."}], "vocab": [{"w": "vinyl record", "vi": "đĩa than"}, {"w": "comeback", "vi": "sự trở lại"}, {"w": "streaming", "vi": "phát trực tuyến"}, {"w": "independent", "vi": "độc lập"}], "quiz": [{"q": "What do listeners enjoy about vinyl records?", "options": ["Large artwork and full-album listening", "Small screens", "Fast skipping", "Ads"], "ans": 0}, {"q": "Who makes up a growing share of buyers?", "options": ["Young buyers", "Only retired sailors", "Robots", "Chefs"], "ans": 0}], "text": "Even in the age of streaming, music fans are buying more classic vinyl records. Listeners enjoy holding the large album artwork and playing a full record from start to finish. Independent record shops say young buyers make up a growing share of customers.", "vi": "Ngay cả trong thời đại nghe nhạc trực tuyến, người hâm mộ vẫn mua nhiều đĩa than cổ điển hơn. Người nghe thích cầm bìa album cỡ lớn và phát trọn vẹn một đĩa từ đầu đến cuối. Các cửa hàng đĩa độc lập cho biết người mua trẻ chiếm tỷ lệ ngày càng lớn.", "title_en": "Vinyl Records Enjoy a Surprising Comeback", "title_vi": "Đĩa than trở lại đầy bất ngờ"}, {"id": "fas1", "station": "BBC", "topic": "Thời trang", "level": "Trung cấp · B1-B2", "title": "Thời trang bền vững dùng vải tái chế (Sustainable Fashion Uses Recycled Fabrics)", "sentences": [{"en": "Clothing brands are creating jackets and bags made from recycled plastic bottles.", "vi": "Các thương hiệu thời trang đang tạo ra áo khoác và túi xách từ chai nhựa tái chế."}, {"en": "Eco-friendly cotton uses far less water during farming and dyeing.", "vi": "Bông thân thiện với môi trường sử dụng ít nước hơn nhiều trong quá trình trồng và nhuộm."}, {"en": "Shoppers increasingly prefer durable clothes that last for several seasons.", "vi": "Người mua hàng ngày càng ưa chuộng quần áo bền đẹp dùng được qua nhiều mùa."}], "vocab": [{"w": "sustainable", "vi": "bền vững"}, {"w": "recycled", "vi": "tái chế"}, {"w": "fabric", "vi": "vải"}, {"w": "durable", "vi": "bền"}], "quiz": [{"q": "What are some jackets and bags made from?", "options": ["Recycled plastic bottles", "Wet paper", "Glass", "Sand"], "ans": 0}, {"q": "What kind of clothes do shoppers increasingly prefer?", "options": ["Durable clothes that last several seasons", "Clothes worn once", "Torn shirts", "Wet coats"], "ans": 0}], "text": "Clothing brands are creating jackets and bags made from recycled plastic bottles. Eco-friendly cotton uses far less water during farming and dyeing. Shoppers increasingly prefer durable clothes that last for several seasons.", "vi": "Các thương hiệu thời trang đang tạo ra áo khoác và túi xách từ chai nhựa tái chế. Bông thân thiện với môi trường sử dụng ít nước hơn nhiều trong quá trình trồng và nhuộm. Người mua hàng ngày càng ưa chuộng quần áo bền đẹp dùng được qua nhiều mùa.", "title_en": "Sustainable Fashion Uses Recycled Fabrics", "title_vi": "Thời trang bền vững dùng vải tái chế"}, {"id": "fas2", "station": "VOA", "topic": "Thời trang", "level": "Cơ bản · A2-B1", "title": "Cửa hàng đồ cũ trở thành xu hướng (Secondhand Shops Become Trendy)", "sentences": [{"en": "Many teenagers enjoy hunting for unique shirts and coats at secondhand stores.", "vi": "Nhiều thanh thiếu niên thích săn tìm áo sơ mi và áo khoác độc đáo tại các cửa hàng đồ cũ."}, {"en": "Buying pre-owned clothes saves money and gives quality items a second life.", "vi": "Mua quần áo đã qua sử dụng giúp tiết kiệm tiền và mang lại vòng đời mới cho những món đồ chất lượng."}, {"en": "Online resale apps make it easy to sell outfits that no longer fit.", "vi": "Các ứng dụng bán lại trực tuyến giúp dễ dàng bán những bộ đồ không còn vừa."}], "vocab": [{"w": "secondhand", "vi": "đồ cũ, đã qua sử dụng"}, {"w": "unique", "vi": "độc đáo"}, {"w": "pre-owned", "vi": "đã qua tay"}, {"w": "outfit", "vi": "bộ trang phục"}], "quiz": [{"q": "What do teens like about secondhand stores?", "options": ["Finding unique clothes and saving money", "Paying higher prices", "Waiting in traffic", "Throwing items away"], "ans": 0}, {"q": "What do online resale apps help people do?", "options": ["Sell outfits that no longer fit", "Cook dinner", "Repair phones", "Book flights"], "ans": 0}], "text": "Many teenagers enjoy hunting for unique shirts and coats at secondhand stores. Buying pre-owned clothes saves money and gives quality items a second life. Online resale apps make it easy to sell outfits that no longer fit.", "vi": "Nhiều thanh thiếu niên thích săn tìm áo sơ mi và áo khoác độc đáo tại các cửa hàng đồ cũ. Mua quần áo đã qua sử dụng giúp tiết kiệm tiền và mang lại vòng đời mới cho những món đồ chất lượng. Các ứng dụng bán lại trực tuyến giúp dễ dàng bán những bộ đồ không còn vừa.", "title_en": "Secondhand Shops Become Trendy", "title_vi": "Cửa hàng đồ cũ trở thành xu hướng"}, {"id": "fas3", "station": "BBC", "topic": "Thời trang", "level": "Trung cấp · B1-B2", "title": "Lụa truyền thống bước lên sàn diễn hiện đại (Traditional Silks Enter Modern Runways)", "sentences": [{"en": "Fashion shows are highlighting handwoven silk garments inspired by classic local attire.", "vi": "Các buổi trình diễn thời trang đang tôn vinh trang phục lụa dệt tay lấy cảm hứng từ y phục cổ điển địa phương."}, {"en": "Designers pair bright natural dyes with clean cuts suitable for everyday wear.", "vi": "Các nhà thiết kế kết hợp thuốc nhuộm tự nhiên tươi sáng với đường cắt gọn gàng phù hợp mặc hằng ngày."}, {"en": "International editors praised the collections for blending heritage with modern style.", "vi": "Các biên tập viên quốc tế ca ngợi bộ sưu tập vì đã hòa quyện di sản với phong cách hiện đại."}], "vocab": [{"w": "runway", "vi": "sàn diễn thời trang"}, {"w": "handwoven", "vi": "dệt tay"}, {"w": "natural dye", "vi": "thuốc nhuộm tự nhiên"}, {"w": "heritage", "vi": "di sản"}], "quiz": [{"q": "What are fashion shows highlighting?", "options": ["Handwoven silk garments", "Plastic raincoats", "Work boots", "School uniforms"], "ans": 0}, {"q": "What did editors praise the collections for?", "options": ["Blending heritage with modern style", "Low lighting", "Loud music", "Short shows"], "ans": 0}], "text": "Fashion shows are highlighting handwoven silk garments inspired by classic local attire. Designers pair bright natural dyes with clean cuts suitable for everyday wear. International editors praised the collections for blending heritage with modern style.", "vi": "Các buổi trình diễn thời trang đang tôn vinh trang phục lụa dệt tay lấy cảm hứng từ y phục cổ điển địa phương. Các nhà thiết kế kết hợp thuốc nhuộm tự nhiên tươi sáng với đường cắt gọn gàng phù hợp mặc hằng ngày. Các biên tập viên quốc tế ca ngợi bộ sưu tập vì đã hòa quyện di sản với phong cách hiện đại.", "title_en": "Traditional Silks Enter Modern Runways", "title_vi": "Lụa truyền thống bước lên sàn diễn hiện đại"}, {"id": "fas4", "station": "VOA", "topic": "Thời trang", "level": "Cơ bản · A2-B1", "title": "Sự thoải mái dẫn đầu trang phục công sở hằng ngày (Comfort Leads Everyday Workwear)", "sentences": [{"en": "Office dress codes have become much more relaxed in recent years.", "vi": "Quy định trang phục công sở đã trở nên thoải mái hơn nhiều trong những năm gần đây."}, {"en": "Light cotton shirts, soft trousers, and neat sneakers are now common in workplaces.", "vi": "Áo sơ mi cotton nhẹ, quần dài mềm mại và giày thể thao gọn gàng nay rất phổ biến nơi làm việc."}, {"en": "Employees say comfortable clothing helps them focus better throughout the day.", "vi": "Nhân viên nói rằng trang phục thoải mái giúp họ tập trung tốt hơn suốt cả ngày."}], "vocab": [{"w": "dress code", "vi": "quy định trang phục"}, {"w": "relaxed", "vi": "thoải mái"}, {"w": "trousers", "vi": "quần dài"}, {"w": "neat", "vi": "gọn gàng"}], "quiz": [{"q": "How have office dress codes changed?", "options": ["Become much more relaxed", "Become stricter", "Banned shirts", "Required hats"], "ans": 0}, {"q": "What do employees say about comfortable clothing?", "options": ["It helps them focus better", "It makes them sleepy", "It slows typing", "It costs too much"], "ans": 0}], "text": "Office dress codes have become much more relaxed in recent years. Light cotton shirts, soft trousers, and neat sneakers are now common in workplaces. Employees say comfortable clothing helps them focus better throughout the day.", "vi": "Quy định trang phục công sở đã trở nên thoải mái hơn nhiều trong những năm gần đây. Áo sơ mi cotton nhẹ, quần dài mềm mại và giày thể thao gọn gàng nay rất phổ biến nơi làm việc. Nhân viên nói rằng trang phục thoải mái giúp họ tập trung tốt hơn suốt cả ngày.", "title_en": "Comfort Leads Everyday Workwear", "title_vi": "Sự thoải mái dẫn đầu trang phục công sở hằng ngày"}, {"id": "sch1", "station": "VOA", "topic": "Học đường", "level": "Cơ bản · A2-B1", "title": "Câu lạc bộ đọc sách xây dựng sự tự tin cho học sinh (Reading Clubs Build Student Confidence)", "sentences": [{"en": "Middle school teachers are starting weekly reading clubs after class.", "vi": "Các giáo viên trung học đang mở câu lạc bộ đọc sách hằng tuần sau giờ học."}, {"en": "Students choose stories they enjoy and share short summaries with classmates.", "vi": "Học sinh chọn những câu chuyện mình thích và chia sẻ tóm tắt ngắn với bạn cùng lớp."}, {"en": "Parents notice their children are reading more books and speaking more clearly.", "vi": "Phụ huynh nhận thấy con mình đọc nhiều sách hơn và nói chuyện rõ ràng hơn."}], "vocab": [{"w": "reading club", "vi": "câu lạc bộ đọc sách"}, {"w": "summary", "vi": "bản tóm tắt"}, {"w": "classmate", "vi": "bạn cùng lớp"}, {"w": "clearly", "vi": "rõ ràng"}], "quiz": [{"q": "When do the reading clubs meet?", "options": ["Weekly after class", "At midnight", "Only in summer", "Never"], "ans": 0}, {"q": "What do parents notice?", "options": ["Children read more and speak more clearly", "Children sleep less", "Children lose books", "Children skip lunch"], "ans": 0}], "text": "Middle school teachers are starting weekly reading clubs after class. Students choose stories they enjoy and share short summaries with classmates. Parents notice their children are reading more books and speaking more clearly.", "vi": "Các giáo viên trung học đang mở câu lạc bộ đọc sách hằng tuần sau giờ học. Học sinh chọn những câu chuyện mình thích và chia sẻ tóm tắt ngắn với bạn cùng lớp. Phụ huynh nhận thấy con mình đọc nhiều sách hơn và nói chuyện rõ ràng hơn.", "title_en": "Reading Clubs Build Student Confidence", "title_vi": "Câu lạc bộ đọc sách xây dựng sự tự tin cho học sinh"}, {"id": "sch2", "station": "BBC", "topic": "Học đường", "level": "Trung cấp · B1-B2", "title": "Dự án khoa học thực hành thu hút lớp học (Hands-On Science Projects Engage Classes)", "sentences": [{"en": "Schools are equipping labs so students can run simple experiments themselves.", "vi": "Các trường học đang trang bị phòng thí nghiệm để học sinh tự thực hiện các thí nghiệm đơn giản."}, {"en": "Building small solar cars teaches physics far better than memorizing formulas alone.", "vi": "Chế tạo xe năng lượng mặt trời nhỏ giúp học vật lý tốt hơn nhiều so với chỉ học thuộc công thức."}, {"en": "Team projects also help learners practice problem-solving and presentation skills.", "vi": "Các dự án nhóm cũng giúp người học rèn luyện kỹ năng giải quyết vấn đề và thuyết trình."}], "vocab": [{"w": "hands-on", "vi": "thực hành trực tiếp"}, {"w": "experiment", "vi": "thí nghiệm"}, {"w": "memorize", "vi": "học thuộc lòng"}, {"w": "presentation", "vi": "thuyết trình"}], "quiz": [{"q": "What teaches physics better than memorizing formulas alone?", "options": ["Building small solar cars", "Reading quietly", "Copying notes", "Sleeping"], "ans": 0}, {"q": "What skills do team projects help practice?", "options": ["Problem-solving and presentation", "Swimming", "Cooking", "Driving"], "ans": 0}], "text": "Schools are equipping labs so students can run simple experiments themselves. Building small solar cars teaches physics far better than memorizing formulas alone. Team projects also help learners practice problem-solving and presentation skills.", "vi": "Các trường học đang trang bị phòng thí nghiệm để học sinh tự thực hiện các thí nghiệm đơn giản. Chế tạo xe năng lượng mặt trời nhỏ giúp học vật lý tốt hơn nhiều so với chỉ học thuộc công thức. Các dự án nhóm cũng giúp người học rèn luyện kỹ năng giải quyết vấn đề và thuyết trình.", "title_en": "Hands-On Science Projects Engage Classes", "title_vi": "Dự án khoa học thực hành thu hút lớp học"}, {"id": "sch3", "station": "VOA", "topic": "Học đường", "level": "Cơ bản · A2-B1", "title": "Trường học khuyến khích giờ nghỉ không điện thoại (Schools Encourage Phone-Free Study Breaks)", "sentences": [{"en": "Some high schools ask students to keep phones in lockers during morning lessons.", "vi": "Một số trường cấp ba yêu cầu học sinh cất điện thoại trong tủ khóa suốt các tiết học buổi sáng."}, {"en": "Teachers report fewer distractions and livelier conversations during break time.", "vi": "Giáo viên báo cáo ít sự phân tâm hơn và các cuộc trò chuyện sôi nổi hơn vào giờ ra chơi."}, {"en": "Students say taking a break from screens helps them feel more refreshed.", "vi": "Học sinh nói rằng tạm rời khỏi màn hình giúp các em cảm thấy tỉnh táo hơn."}], "vocab": [{"w": "locker", "vi": "tủ khóa cá nhân"}, {"w": "distraction", "vi": "sự phân tâm"}, {"w": "lively", "vi": "sôi nổi"}, {"w": "refreshed", "vi": "sảng khoái, tỉnh táo"}], "quiz": [{"q": "Where do students keep phones during morning lessons?", "options": ["In lockers", "On desks", "In the yard", "At home always"], "ans": 0}, {"q": "What do teachers report?", "options": ["Fewer distractions and livelier conversations", "More noise in class", "Lower grades", "Slower breaks"], "ans": 0}], "text": "Some high schools ask students to keep phones in lockers during morning lessons. Teachers report fewer distractions and livelier conversations during break time. Students say taking a break from screens helps them feel more refreshed.", "vi": "Một số trường cấp ba yêu cầu học sinh cất điện thoại trong tủ khóa suốt các tiết học buổi sáng. Giáo viên báo cáo ít sự phân tâm hơn và các cuộc trò chuyện sôi nổi hơn vào giờ ra chơi. Học sinh nói rằng tạm rời khỏi màn hình giúp các em cảm thấy tỉnh táo hơn.", "title_en": "Schools Encourage Phone-Free Study Breaks", "title_vi": "Trường học khuyến khích giờ nghỉ không điện thoại"}, {"id": "sch4", "station": "BBC", "topic": "Học đường", "level": "Trung cấp · B1-B2", "title": "Lớp học ngoài trời tăng khả năng tập trung của học sinh (Outdoor Classrooms Boost Student Focus)", "sentences": [{"en": "Primary schools are creating shaded garden corners where classes can study outside.", "vi": "Các trường tiểu học đang tạo ra những góc vườn có bóng râm nơi học sinh có thể học ngoài trời."}, {"en": "Fresh air and natural light help pupils stay calm and attentive during reading lessons.", "vi": "Không khí trong lành và ánh sáng tự nhiên giúp học sinh bình tĩnh và tập trung trong giờ đọc."}, {"en": "Gardening activities also teach children where vegetables and herbs come from.", "vi": "Các hoạt động làm vườn cũng dạy trẻ biết rau củ và thảo mộc đến từ đâu."}], "vocab": [{"w": "shaded", "vi": "có bóng râm"}, {"w": "pupil", "vi": "học sinh"}, {"w": "attentive", "vi": "chú tâm, chăm chú"}, {"w": "herb", "vi": "thảo mộc"}], "quiz": [{"q": "What helps pupils stay calm and attentive?", "options": ["Fresh air and natural light", "Loud music", "Cold rain", "Tiny rooms"], "ans": 0}, {"q": "What do gardening activities teach children?", "options": ["Where vegetables and herbs come from", "How to drive", "How to fly", "Math only"], "ans": 0}], "text": "Primary schools are creating shaded garden corners where classes can study outside. Fresh air and natural light help pupils stay calm and attentive during reading lessons. Gardening activities also teach children where vegetables and herbs come from.", "vi": "Các trường tiểu học đang tạo ra những góc vườn có bóng râm nơi học sinh có thể học ngoài trời. Không khí trong lành và ánh sáng tự nhiên giúp học sinh bình tĩnh và tập trung trong giờ đọc. Các hoạt động làm vườn cũng dạy trẻ biết rau củ và thảo mộc đến từ đâu.", "title_en": "Outdoor Classrooms Boost Student Focus", "title_vi": "Lớp học ngoài trời tăng khả năng tập trung của học sinh"}, {"id": "trv1", "station": "VOA", "topic": "Du lịch", "level": "Cơ bản · A2-B1", "title": "Chuyến tàu ngắm cảnh thu hút du khách du lịch chậm (Scenic Train Trips Attract Slow Travelers)", "sentences": [{"en": "More tourists are choosing scenic train routes instead of short domestic flights.", "vi": "Ngày càng nhiều du khách chọn các tuyến tàu hỏa ngắm cảnh thay vì các chuyến bay nội địa ngắn."}, {"en": "Large windows offer wide views of mountains, coastlines, and quiet villages.", "vi": "Cửa sổ lớn mang đến tầm nhìn rộng mở ra núi non, bờ biển và những ngôi làng yên bình."}, {"en": "Travelers say the relaxed pace lets them enjoy the journey itself.", "vi": "Du khách nói rằng nhịp độ thong thả giúp họ tận hưởng chính hành trình."}], "vocab": [{"w": "scenic", "vi": "có cảnh đẹp"}, {"w": "domestic flight", "vi": "chuyến bay nội địa"}, {"w": "coastline", "vi": "đường bờ biển"}, {"w": "pace", "vi": "nhịp độ"}], "quiz": [{"q": "What are more tourists choosing instead of short flights?", "options": ["Scenic train routes", "Taxis", "Bicycles only", "Subways"], "ans": 0}, {"q": "What do large windows show?", "options": ["Mountains, coastlines, and villages", "Only tunnels", "Parking lots", "Dark clouds"], "ans": 0}], "text": "More tourists are choosing scenic train routes instead of short domestic flights. Large windows offer wide views of mountains, coastlines, and quiet villages. Travelers say the relaxed pace lets them enjoy the journey itself.", "vi": "Ngày càng nhiều du khách chọn các tuyến tàu hỏa ngắm cảnh thay vì các chuyến bay nội địa ngắn. Cửa sổ lớn mang đến tầm nhìn rộng mở ra núi non, bờ biển và những ngôi làng yên bình. Du khách nói rằng nhịp độ thong thả giúp họ tận hưởng chính hành trình.", "title_en": "Scenic Train Trips Attract Slow Travelers", "title_vi": "Chuyến tàu ngắm cảnh thu hút du khách du lịch chậm"}, {"id": "trv2", "station": "BBC", "topic": "Du lịch", "level": "Trung cấp · B1-B2", "title": "Du lịch sinh thái bảo vệ bãi biển tự nhiên (Eco-Tourism Protects Natural Beaches)", "sentences": [{"en": "Island resorts are banning single-use plastics and switching to solar water heaters.", "vi": "Các khu nghỉ dưỡng trên đảo đang cấm nhựa dùng một lần và chuyển sang máy nước nóng năng lượng mặt trời."}, {"en": "Guides lead small snorkeling groups so coral reefs are not damaged by crowds.", "vi": "Hướng dẫn viên dẫn các nhóm lặn nhỏ để rạn san hô không bị hư hại do đông người."}, {"en": "Visitors say responsible travel helps keep beaches clean for future generations.", "vi": "Du khách nói rằng du lịch có trách nhiệm giúp giữ bãi biển sạch đẹp cho các thế hệ tương lai."}], "vocab": [{"w": "eco-tourism", "vi": "du lịch sinh thái"}, {"w": "coral reef", "vi": "rạn san hô"}, {"w": "responsible", "vi": "có trách nhiệm"}, {"w": "snorkeling", "vi": "lặn bằng ống thở"}], "quiz": [{"q": "Why do guides lead small snorkeling groups?", "options": ["To protect coral reefs", "To swim faster", "To raise prices", "To fish"], "ans": 0}, {"q": "What are island resorts banning?", "options": ["Single-use plastics", "Towels", "Boats", "Sunglasses"], "ans": 0}], "text": "Island resorts are banning single-use plastics and switching to solar water heaters. Guides lead small snorkeling groups so coral reefs are not damaged by crowds. Visitors say responsible travel helps keep beaches clean for future generations.", "vi": "Các khu nghỉ dưỡng trên đảo đang cấm nhựa dùng một lần và chuyển sang máy nước nóng năng lượng mặt trời. Hướng dẫn viên dẫn các nhóm lặn nhỏ để rạn san hô không bị hư hại do đông người. Du khách nói rằng du lịch có trách nhiệm giúp giữ bãi biển sạch đẹp cho các thế hệ tương lai.", "title_en": "Eco-Tourism Protects Natural Beaches", "title_vi": "Du lịch sinh thái bảo vệ bãi biển tự nhiên"}, {"id": "trv3", "station": "VOA", "topic": "Du lịch", "level": "Cơ bản · A2-B1", "title": "Hành lý gọn nhẹ giúp chuyến đi dễ dàng hơn (Packing Light Makes Trips Easier)", "sentences": [{"en": "Experienced travelers recommend packing only one small suitcase for a week-long trip.", "vi": "Những người đi du lịch nhiều khuyên chỉ nên mang một chiếc vali nhỏ cho chuyến đi kéo dài một tuần."}, {"en": "Rolling clothes neatly saves space and reduces wrinkles inside your bag.", "vi": "Cuộn quần áo gọn gàng giúp tiết kiệm diện tích và giảm nếp nhăn trong túi."}, {"en": "Carrying less weight makes walking through airports and train stations much simpler.", "vi": "Mang ít đồ nhẹ hơn giúp việc đi lại qua sân bay và nhà ga trở nên đơn giản hơn nhiều."}], "vocab": [{"w": "suitcase", "vi": "vali"}, {"w": "wrinkle", "vi": "nếp nhăn"}, {"w": "roll", "vi": "cuộn lại"}, {"w": "weight", "vi": "trọng lượng"}], "quiz": [{"q": "What helps save space and reduce wrinkles?", "options": ["Rolling clothes neatly", "Leaving zippers open", "Packing five coats", "Adding heavy books"], "ans": 0}, {"q": "Why is carrying less weight helpful?", "options": ["Easier walking in airports and stations", "Higher bag fees", "Slower security", "More waiting"], "ans": 0}], "text": "Experienced travelers recommend packing only one small suitcase for a week-long trip. Rolling clothes neatly saves space and reduces wrinkles inside your bag. Carrying less weight makes walking through airports and train stations much simpler.", "vi": "Những người đi du lịch nhiều khuyên chỉ nên mang một chiếc vali nhỏ cho chuyến đi kéo dài một tuần. Cuộn quần áo gọn gàng giúp tiết kiệm diện tích và giảm nếp nhăn trong túi. Mang ít đồ nhẹ hơn giúp việc đi lại qua sân bay và nhà ga trở nên đơn giản hơn nhiều.", "title_en": "Packing Light Makes Trips Easier", "title_vi": "Hành lý gọn nhẹ giúp chuyến đi dễ dàng hơn"}, {"id": "trv4", "station": "BBC", "topic": "Du lịch", "level": "Trung cấp · B1-B2", "title": "Homestay mang đến trải nghiệm văn hóa chân thực (Homestays Offer Authentic Cultural Visits)", "sentences": [{"en": "Staying with a local family lets visitors experience daily village life firsthand.", "vi": "Ở cùng gia đình địa phương giúp du khách trải nghiệm trực tiếp đời sống thường ngày ở làng quê."}, {"en": "Hosts often cook home-style meals and share stories about nearby landmarks.", "vi": "Chủ nhà thường nấu các bữa ăn gia đình và chia sẻ những câu chuyện về địa danh gần đó."}, {"en": "Tourism boards say homestays spread travel income directly to small communities.", "vi": "Các cơ quan du lịch cho biết homestay giúp đưa thu nhập du lịch trực tiếp đến các cộng đồng nhỏ."}], "vocab": [{"w": "authentic", "vi": "chân thực"}, {"w": "firsthand", "vi": "trực tiếp"}, {"w": "landmark", "vi": "địa danh"}, {"w": "income", "vi": "thu nhập"}], "quiz": [{"q": "What do hosts often do for guests?", "options": ["Cook home-style meals and share stories", "Close the kitchen", "Charge extra for air", "Ignore visitors"], "ans": 0}, {"q": "Where does homestay income go?", "options": ["Directly to small communities", "Only to big airlines", "To overseas banks", "To factories"], "ans": 0}], "text": "Staying with a local family lets visitors experience daily village life firsthand. Hosts often cook home-style meals and share stories about nearby landmarks. Tourism boards say homestays spread travel income directly to small communities.", "vi": "Ở cùng gia đình địa phương giúp du khách trải nghiệm trực tiếp đời sống thường ngày ở làng quê. Chủ nhà thường nấu các bữa ăn gia đình và chia sẻ những câu chuyện về địa danh gần đó. Các cơ quan du lịch cho biết homestay giúp đưa thu nhập du lịch trực tiếp đến các cộng đồng nhỏ.", "title_en": "Homestays Offer Authentic Cultural Visits", "title_vi": "Homestay mang đến trải nghiệm văn hóa chân thực"}, {"id": "ghl1", "station": "VOA", "topic": "Y tế toàn cầu", "level": "Trung cấp · B1", "title": "Chương trình tiêm chủng toàn cầu đến vùng sâu vùng xa (Global Vaccine Programs Reach Remote Villages)", "sentences": [{"en": "International health teams are working with local clinics to deliver vaccines to rural families.", "vi": "Các đội y tế quốc tế đang hợp tác với phòng khám địa phương để chuyển vắc-xin đến các gia đình nông thôn."}, {"en": "Solar-powered refrigerators help keep medicines safely cold even without reliable electricity.", "vi": "Tủ lạnh chạy bằng năng lượng mặt trời giúp bảo quản thuốc lạnh an toàn ngay cả khi không có điện ổn định."}, {"en": "Doctors say high vaccination rates protect children from preventable diseases.", "vi": "Các bác sĩ cho biết tỷ lệ tiêm chủng cao bảo vệ trẻ em khỏi những căn bệnh có thể phòng ngừa."}], "vocab": [{"w": "vaccination", "vi": "tiêm chủng"}, {"w": "preventable", "vi": "có thể phòng ngừa"}, {"w": "clinic", "vi": "phòng khám"}, {"w": "reliable", "vi": "đáng tin cậy, ổn định"}], "quiz": [{"q": "What helps keep medicines cold without reliable electricity?", "options": ["Solar-powered refrigerators", "Wooden boxes", "Paper bags", "Warm water"], "ans": 0}, {"q": "What do high vaccination rates protect children from?", "options": ["Preventable diseases", "Rainstorms", "Cold weather", "Long walks"], "ans": 0}], "text": "International health teams are working with local clinics to deliver vaccines to rural families. Solar-powered refrigerators help keep medicines safely cold even without reliable electricity. Doctors say high vaccination rates protect children from preventable diseases.", "vi": "Các đội y tế quốc tế đang hợp tác với phòng khám địa phương để chuyển vắc-xin đến các gia đình nông thôn. Tủ lạnh chạy bằng năng lượng mặt trời giúp bảo quản thuốc lạnh an toàn ngay cả khi không có điện ổn định. Các bác sĩ cho biết tỷ lệ tiêm chủng cao bảo vệ trẻ em khỏi những căn bệnh có thể phòng ngừa.", "title_en": "Global Vaccine Programs Reach Remote Villages", "title_vi": "Chương trình tiêm chủng toàn cầu đến vùng sâu vùng xa"}, {"id": "ghl2", "station": "BBC", "topic": "Y tế toàn cầu", "level": "Trung cấp · B1-B2", "title": "Các quốc gia chia sẻ dữ liệu theo dõi dịch bệnh mới (Countries Share Data to Track New Outbreaks)", "sentences": [{"en": "Health ministries worldwide are improving rapid reporting systems for infectious diseases.", "vi": "Bộ y tế các nước trên thế giới đang cải thiện hệ thống báo cáo nhanh đối với các bệnh truyền nhiễm."}, {"en": "Sharing laboratory findings early allows scientists to develop tests and treatments faster.", "vi": "Chia sẻ sớm kết quả phòng thí nghiệm giúp các nhà khoa học phát triển xét nghiệm và phương pháp điều trị nhanh hơn."}, {"en": "Global cooperation remains essential for keeping borders safe while supporting trade.", "vi": "Hợp tác toàn cầu vẫn thiết yếu để giữ an toàn biên giới đồng thời hỗ trợ thương mại."}], "vocab": [{"w": "outbreak", "vi": "đợt bùng phát dịch"}, {"w": "infectious disease", "vi": "bệnh truyền nhiễm"}, {"w": "laboratory", "vi": "phòng thí nghiệm"}, {"w": "cooperation", "vi": "sự hợp tác"}], "quiz": [{"q": "Why do countries share laboratory findings early?", "options": ["To develop tests and treatments faster", "To close schools", "To raise prices", "To stop research"], "ans": 0}, {"q": "What remains essential for keeping borders safe?", "options": ["Global cooperation", "Working alone", "Hiding data", "Ignoring clinics"], "ans": 0}], "text": "Health ministries worldwide are improving rapid reporting systems for infectious diseases. Sharing laboratory findings early allows scientists to develop tests and treatments faster. Global cooperation remains essential for keeping borders safe while supporting trade.", "vi": "Bộ y tế các nước trên thế giới đang cải thiện hệ thống báo cáo nhanh đối với các bệnh truyền nhiễm. Chia sẻ sớm kết quả phòng thí nghiệm giúp các nhà khoa học phát triển xét nghiệm và phương pháp điều trị nhanh hơn. Hợp tác toàn cầu vẫn thiết yếu để giữ an toàn biên giới đồng thời hỗ trợ thương mại.", "title_en": "Countries Share Data to Track New Outbreaks", "title_vi": "Các quốc gia chia sẻ dữ liệu theo dõi dịch bệnh mới"}, {"id": "str1", "station": "BBC", "topic": "Cạnh tranh chiến lược", "level": "Trung cấp · B1-B2", "title": "Các nước cạnh tranh đảm bảo nguồn cung bán dẫn (Nations Compete to Secure Semiconductor Supply)", "sentences": [{"en": "Major economies are investing billions to build new computer chip factories at home.", "vi": "Các nền kinh tế lớn đang đầu tư hàng tỷ USD để xây dựng nhà máy sản xuất chip máy tính mới trong nước."}, {"en": "Semiconductors power everything from smartphones and cars to medical equipment.", "vi": "Chất bán dẫn cung cấp năng lượng cho mọi thứ từ điện thoại thông minh, ô tô đến thiết bị y tế."}, {"en": "Analysts say diversifying supply chains reduces the risk of sudden shortages.", "vi": "Các nhà phân tích cho biết đa dạng hóa chuỗi cung ứng giúp giảm nguy cơ thiếu hụt đột ngột."}], "vocab": [{"w": "semiconductor", "vi": "chất bán dẫn"}, {"w": "supply chain", "vi": "chuỗi cung ứng"}, {"w": "diversify", "vi": "đa dạng hóa"}, {"w": "shortage", "vi": "sự thiếu hụt"}], "quiz": [{"q": "Why are major economies building chip factories at home?", "options": ["To secure semiconductor supply", "To grow rice", "To sell cloth", "To make shoes"], "ans": 0}, {"q": "What does diversifying supply chains reduce?", "options": ["The risk of sudden shortages", "Internet speed", "Battery life", "Job openings"], "ans": 0}], "text": "Major economies are investing billions to build new computer chip factories at home. Semiconductors power everything from smartphones and cars to medical equipment. Analysts say diversifying supply chains reduces the risk of sudden shortages.", "vi": "Các nền kinh tế lớn đang đầu tư hàng tỷ USD để xây dựng nhà máy sản xuất chip máy tính mới trong nước. Chất bán dẫn cung cấp năng lượng cho mọi thứ từ điện thoại thông minh, ô tô đến thiết bị y tế. Các nhà phân tích cho biết đa dạng hóa chuỗi cung ứng giúp giảm nguy cơ thiếu hụt đột ngột.", "title_en": "Nations Compete to Secure Semiconductor Supply", "title_vi": "Các nước cạnh tranh đảm bảo nguồn cung bán dẫn"}, {"id": "str2", "station": "VOA", "topic": "Cạnh tranh chiến lược", "level": "Trung cấp · B1", "title": "Các quốc gia mở rộng hợp tác nghiên cứu vũ trụ (Countries Expand Space Research Partnerships)", "sentences": [{"en": "Space agencies are racing to send new satellites and lunar missions over the next decade.", "vi": "Các cơ quan vũ trụ đang chạy đua phóng vệ tinh mới và thực hiện sứ mệnh Mặt Trăng trong thập kỷ tới."}, {"en": "Weather and communication satellites play a vital role in modern economies.", "vi": "Vệ tinh thời tiết và viễn thông đóng vai trò thiết yếu trong nền kinh tế hiện đại."}, {"en": "Experts emphasize clear international rules to keep orbit safe for all nations.", "vi": "Các chuyên gia nhấn mạnh cần có quy tắc quốc tế rõ ràng để giữ an toàn quỹ đạo cho mọi quốc gia."}], "vocab": [{"w": "satellite", "vi": "vệ tinh"}, {"w": "lunar mission", "vi": "sứ mệnh Mặt Trăng"}, {"w": "orbit", "vi": "quỹ đạo"}, {"w": "vital role", "vi": "vai trò thiết yếu"}], "quiz": [{"q": "What play a vital role in modern economies?", "options": ["Weather and communication satellites", "Paper maps", "Old radios", "Steam engines"], "ans": 0}, {"q": "Why are clear international rules emphasized?", "options": ["To keep orbit safe for all nations", "To block sunlight", "To cancel launches", "To raise ticket prices"], "ans": 0}], "text": "Space agencies are racing to send new satellites and lunar missions over the next decade. Weather and communication satellites play a vital role in modern economies. Experts emphasize clear international rules to keep orbit safe for all nations.", "vi": "Các cơ quan vũ trụ đang chạy đua phóng vệ tinh mới và thực hiện sứ mệnh Mặt Trăng trong thập kỷ tới. Vệ tinh thời tiết và viễn thông đóng vai trò thiết yếu trong nền kinh tế hiện đại. Các chuyên gia nhấn mạnh cần có quy tắc quốc tế rõ ràng để giữ an toàn quỹ đạo cho mọi quốc gia.", "title_en": "Countries Expand Space Research Partnerships", "title_vi": "Các quốc gia mở rộng hợp tác nghiên cứu vũ trụ"}, {"id": "trn1", "station": "VOA", "topic": "Giao thông", "level": "Cơ bản · A2-B1", "title": "Tuyến tàu điện ngầm mới giảm giao thông đô thị (New Metro Lines Ease City Traffic)", "sentences": [{"en": "Growing cities are opening modern metro lines to reduce daily traffic jams.", "vi": "Các thành phố đang phát triển đang mở thêm các tuyến tàu điện ngầm hiện đại để giảm ùn tắc giao thông hằng ngày."}, {"en": "Commuters say taking the train is faster, safer, and cheaper than driving.", "vi": "Người đi làm cho biết đi tàu nhanh hơn, an toàn hơn và rẻ hơn so với lái xe."}, {"en": "Officials plan to add more bike lanes near stations so passengers can connect easily.", "vi": "Nhà chức trách dự kiến mở thêm làn xe đạp gần nhà ga để hành khách dễ dàng kết nối."}], "vocab": [{"w": "metro line", "vi": "tuyến tàu điện ngầm"}, {"w": "traffic jam", "vi": "ùn tắc giao thông"}, {"w": "commuter", "vi": "người đi làm hằng ngày"}, {"w": "bike lane", "vi": "làn xe đạp"}], "quiz": [{"q": "Why are growing cities opening metro lines?", "options": ["To reduce daily traffic jams", "To close roads", "To sell more cars", "To slow buses"], "ans": 0}, {"q": "What will be added near stations?", "options": ["More bike lanes", "Bigger parking fees", "Airports", "Factories"], "ans": 0}], "text": "Growing cities are opening modern metro lines to reduce daily traffic jams. Commuters say taking the train is faster, safer, and cheaper than driving. Officials plan to add more bike lanes near stations so passengers can connect easily.", "vi": "Các thành phố đang phát triển đang mở thêm các tuyến tàu điện ngầm hiện đại để giảm ùn tắc giao thông hằng ngày. Người đi làm cho biết đi tàu nhanh hơn, an toàn hơn và rẻ hơn so với lái xe. Nhà chức trách dự kiến mở thêm làn xe đạp gần nhà ga để hành khách dễ dàng kết nối.", "title_en": "New Metro Lines Ease City Traffic", "title_vi": "Tuyến tàu điện ngầm mới giảm giao thông đô thị"}, {"id": "trn2", "station": "BBC", "topic": "Giao thông", "level": "Trung cấp · B1-B2", "title": "Đèn giao thông thông minh giảm thời gian chờ (Smart Traffic Lights Reduce Waiting Time)", "sentences": [{"en": "Engineers are testing sensors that adjust traffic lights based on real-time road flow.", "vi": "Các kỹ sư đang thử nghiệm cảm biến tự điều chỉnh đèn giao thông theo lưu lượng xe thực tế."}, {"en": "When buses approach an intersection, the system can extend green lights to keep them on schedule.", "vi": "Khi xe buýt tiến đến ngã tư, hệ thống có thể kéo dài đèn xanh để giữ đúng lịch trình."}, {"en": "Early trials show smoother journeys and lower fuel use across busy districts.", "vi": "Các thử nghiệm ban đầu cho thấy hành trình êm thuận hơn và giảm tiêu thụ nhiên liệu ở các quận đông đúc."}], "vocab": [{"w": "sensor", "vi": "cảm biến"}, {"w": "intersection", "vi": "ngã tư, giao lộ"}, {"w": "on schedule", "vi": "đúng lịch trình"}, {"w": "trial", "vi": "đợt thử nghiệm"}], "quiz": [{"q": "How do smart traffic lights adjust?", "options": ["Based on real-time road flow", "By random guesses", "Only at midnight", "Once a week"], "ans": 0}, {"q": "What do early trials show?", "options": ["Smoother journeys and lower fuel use", "Longer delays", "More honking", "Closed streets"], "ans": 0}], "text": "Engineers are testing sensors that adjust traffic lights based on real-time road flow. When buses approach an intersection, the system can extend green lights to keep them on schedule. Early trials show smoother journeys and lower fuel use across busy districts.", "vi": "Các kỹ sư đang thử nghiệm cảm biến tự điều chỉnh đèn giao thông theo lưu lượng xe thực tế. Khi xe buýt tiến đến ngã tư, hệ thống có thể kéo dài đèn xanh để giữ đúng lịch trình. Các thử nghiệm ban đầu cho thấy hành trình êm thuận hơn và giảm tiêu thụ nhiên liệu ở các quận đông đúc.", "title_en": "Smart Traffic Lights Reduce Waiting Time", "title_vi": "Đèn giao thông thông minh giảm thời gian chờ"}, {"id": "soc1", "station": "VOA", "topic": "Mạng xã hội", "level": "Cơ bản · A2-B1", "title": "Video ngắn thay đổi cách mọi người học tập (Short Videos Change How People Learn)", "sentences": [{"en": "Millions of learners now watch short educational videos on social media every day.", "vi": "Hàng triệu người học nay xem các video giáo dục ngắn trên mạng xã hội mỗi ngày."}, {"en": "Teachers share quick tips on English grammar, cooking, and science in under one minute.", "vi": "Các giáo viên chia sẻ mẹo nhanh về ngữ pháp tiếng Anh, nấu ăn và khoa học trong chưa đầy một phút."}, {"en": "Experts advise checking reliable sources and taking breaks from endless scrolling.", "vi": "Các chuyên gia khuyên nên kiểm chứng nguồn đáng tin cậy và nghỉ ngơi khỏi việc lướt màn hình liên tục."}], "vocab": [{"w": "educational", "vi": "mang tính giáo dục"}, {"w": "reliable source", "vi": "nguồn đáng tin cậy"}, {"w": "scrolling", "vi": "việc lướt màn hình"}, {"w": "tip", "vi": "mẹo vặt"}], "quiz": [{"q": "What do teachers share in under one minute?", "options": ["Quick tips on grammar, cooking, and science", "Long movies", "Tax forms", "Bus tickets"], "ans": 0}, {"q": "What do experts advise users to do?", "options": ["Check reliable sources and take breaks", "Scroll all night", "Believe everything", "Never read books"], "ans": 0}], "text": "Millions of learners now watch short educational videos on social media every day. Teachers share quick tips on English grammar, cooking, and science in under one minute. Experts advise checking reliable sources and taking breaks from endless scrolling.", "vi": "Hàng triệu người học nay xem các video giáo dục ngắn trên mạng xã hội mỗi ngày. Các giáo viên chia sẻ mẹo nhanh về ngữ pháp tiếng Anh, nấu ăn và khoa học trong chưa đầy một phút. Các chuyên gia khuyên nên kiểm chứng nguồn đáng tin cậy và nghỉ ngơi khỏi việc lướt màn hình liên tục.", "title_en": "Short Videos Change How People Learn", "title_vi": "Video ngắn thay đổi cách mọi người học tập"}, {"id": "soc2", "station": "BBC", "topic": "Mạng xã hội", "level": "Trung cấp · B1-B2", "title": "Trường học dạy kỹ năng an toàn số (Schools Teach Digital Safety Skills)", "sentences": [{"en": "Many schools now include lessons on spotting fake news and protecting personal privacy online.", "vi": "Nhiều trường học nay đưa các bài học nhận diện tin giả và bảo vệ quyền riêng tư trực tuyến vào chương trình."}, {"en": "Students learn to pause before sharing posts and check who created the information.", "vi": "Học sinh học cách dừng lại trước khi chia sẻ bài viết và kiểm tra xem ai là người tạo ra thông tin."}, {"en": "Educators believe healthy online habits prepare teenagers for responsible citizenship.", "vi": "Các nhà giáo dục tin rằng thói quen trực tuyến lành mạnh chuẩn bị cho thanh thiếu niên trở thành công dân có trách nhiệm."}], "vocab": [{"w": "fake news", "vi": "tin giả"}, {"w": "privacy", "vi": "quyền riêng tư"}, {"w": "educator", "vi": "nhà giáo dục"}, {"w": "responsible", "vi": "có trách nhiệm"}], "quiz": [{"q": "What do students learn to pause before doing?", "options": ["Sharing posts", "Eating lunch", "Walking home", "Opening notebooks"], "ans": 0}, {"q": "What do healthy online habits prepare teens for?", "options": ["Responsible citizenship", "Faster typing only", "More ads", "Late nights"], "ans": 0}], "text": "Many schools now include lessons on spotting fake news and protecting personal privacy online. Students learn to pause before sharing posts and check who created the information. Educators believe healthy online habits prepare teenagers for responsible citizenship.", "vi": "Nhiều trường học nay đưa các bài học nhận diện tin giả và bảo vệ quyền riêng tư trực tuyến vào chương trình. Học sinh học cách dừng lại trước khi chia sẻ bài viết và kiểm tra xem ai là người tạo ra thông tin. Các nhà giáo dục tin rằng thói quen trực tuyến lành mạnh chuẩn bị cho thanh thiếu niên trở thành công dân có trách nhiệm.", "title_en": "Schools Teach Digital Safety Skills", "title_vi": "Trường học dạy kỹ năng an toàn số"}, {"id": "ev1", "station": "VOA", "topic": "Xe điện", "level": "Cơ bản · A2-B1", "title": "Mạng lưới trạm sạc mở rộng cho ô tô điện (Charging Networks Grow for Electric Cars)", "sentences": [{"en": "Supermarkets, hotels, and highways are installing more fast-charging stations for electric vehicles.", "vi": "Các siêu thị, khách sạn và đường cao tốc đang lắp đặt thêm nhiều trạm sạc nhanh cho xe điện."}, {"en": "Modern batteries allow many cars to travel over four hundred kilometers on one charge.", "vi": "Pin hiện đại cho phép nhiều mẫu xe đi được hơn bốn trăm ki-lô-mét chỉ với một lần sạc."}, {"en": "Drivers say lower fuel and maintenance costs make electric cars attractive for daily use.", "vi": "Các tài xế cho biết chi phí nhiên liệu và bảo dưỡng thấp khiến xe điện hấp dẫn cho nhu cầu hằng ngày."}], "vocab": [{"w": "electric vehicle", "vi": "xe điện"}, {"w": "charging station", "vi": "trạm sạc"}, {"w": "maintenance", "vi": "bảo dưỡng"}, {"w": "attractive", "vi": "hấp dẫn"}], "quiz": [{"q": "Where are fast-charging stations being installed?", "options": ["Supermarkets, hotels, and highways", "Only in forests", "Inside libraries", "On boats"], "ans": 0}, {"q": "What makes electric cars attractive for daily use?", "options": ["Lower fuel and maintenance costs", "Higher taxes", "Louder engines", "More oil changes"], "ans": 0}], "text": "Supermarkets, hotels, and highways are installing more fast-charging stations for electric vehicles. Modern batteries allow many cars to travel over four hundred kilometers on one charge. Drivers say lower fuel and maintenance costs make electric cars attractive for daily use.", "vi": "Các siêu thị, khách sạn và đường cao tốc đang lắp đặt thêm nhiều trạm sạc nhanh cho xe điện. Pin hiện đại cho phép nhiều mẫu xe đi được hơn bốn trăm ki-lô-mét chỉ với một lần sạc. Các tài xế cho biết chi phí nhiên liệu và bảo dưỡng thấp khiến xe điện hấp dẫn cho nhu cầu hằng ngày.", "title_en": "Charging Networks Grow for Electric Cars", "title_vi": "Mạng lưới trạm sạc mở rộng cho ô tô điện"}, {"id": "ev2", "station": "BBC", "topic": "Xe điện", "level": "Trung cấp · B1-B2", "title": "Tái chế pin hỗ trợ giao thông xanh (Battery Recycling Supports Clean Transport)", "sentences": [{"en": "Manufacturers are opening specialized plants to recycle used electric vehicle batteries.", "vi": "Các nhà sản xuất đang mở những nhà máy chuyên biệt để tái chế pin xe điện đã qua sử dụng."}, {"en": "Valuable metals such as lithium and nickel can be recovered and reused in new cells.", "vi": "Các kim loại quý như lithium và niken có thể được thu hồi và tái sử dụng trong pin mới."}, {"en": "Engineers say recycling lowers environmental impact and reduces dependence on new mining.", "vi": "Các kỹ sư nói rằng tái chế giúp giảm tác động môi trường và bớt phụ thuộc vào khai thác mỏ mới."}], "vocab": [{"w": "recycle", "vi": "tái chế"}, {"w": "recover", "vi": "thu hồi"}, {"w": "dependence", "vi": "sự phụ thuộc"}, {"w": "mining", "vi": "khai thác mỏ"}], "quiz": [{"q": "Which valuable metals can be recovered from used batteries?", "options": ["Lithium and nickel", "Wood and glass", "Paper and cotton", "Salt and sugar"], "ans": 0}, {"q": "What does battery recycling reduce dependence on?", "options": ["New mining", "Solar energy", "Public parks", "Train trips"], "ans": 0}], "text": "Manufacturers are opening specialized plants to recycle used electric vehicle batteries. Valuable metals such as lithium and nickel can be recovered and reused in new cells. Engineers say recycling lowers environmental impact and reduces dependence on new mining.", "vi": "Các nhà sản xuất đang mở những nhà máy chuyên biệt để tái chế pin xe điện đã qua sử dụng. Các kim loại quý như lithium và niken có thể được thu hồi và tái sử dụng trong pin mới. Các kỹ sư nói rằng tái chế giúp giảm tác động môi trường và bớt phụ thuộc vào khai thác mỏ mới.", "title_en": "Battery Recycling Supports Clean Transport", "title_vi": "Tái chế pin hỗ trợ giao thông xanh"}, {"id": "rel1", "station": "VOA", "topic": "Tôn giáo", "level": "Cơ bản · A2-B1", "title": "Cộng đồng tôn giáo dẫn đầu quyên góp từ thiện địa phương (Faith Communities Lead Local Charity Drives)", "sentences": [{"en": "Churches, temples, and mosques often organize food drives to help families in need.", "vi": "Các nhà thờ, ngôi chùa và thánh đường Hồi giáo thường tổ chức quyên góp thực phẩm để giúp các gia đình khó khăn."}, {"en": "Volunteers pack rice, warm clothes, and school kits for neighbors during holidays.", "vi": "Tình nguyện viên đóng gói gạo, quần áo ấm và dụng cụ học tập cho người dân trong các dịp lễ."}, {"en": "Community leaders say acts of kindness bring people of different backgrounds closer together.", "vi": "Các nhà lãnh đạo cộng đồng cho biết những hành động tử tế giúp mọi người từ nhiều hoàn cảnh xích lại gần nhau hơn."}], "vocab": [{"w": "charity drive", "vi": "đợt vận động từ thiện"}, {"w": "temple", "vi": "ngôi chùa, đền"}, {"w": "mosque", "vi": "thánh đường Hồi giáo"}, {"w": "kindness", "vi": "lòng tốt, sự tử tế"}], "quiz": [{"q": "Why do faith communities organize food drives?", "options": ["To help families in need", "To close roads", "To sell tickets", "To build malls"], "ans": 0}, {"q": "What brings people of different backgrounds closer?", "options": ["Acts of kindness", "Loud arguments", "High fences", "Long delays"], "ans": 0}], "text": "Churches, temples, and mosques often organize food drives to help families in need. Volunteers pack rice, warm clothes, and school kits for neighbors during holidays. Community leaders say acts of kindness bring people of different backgrounds closer together.", "vi": "Các nhà thờ, ngôi chùa và thánh đường Hồi giáo thường tổ chức quyên góp thực phẩm để giúp các gia đình khó khăn. Tình nguyện viên đóng gói gạo, quần áo ấm và dụng cụ học tập cho người dân trong các dịp lễ. Các nhà lãnh đạo cộng đồng cho biết những hành động tử tế giúp mọi người từ nhiều hoàn cảnh xích lại gần nhau hơn.", "title_en": "Faith Communities Lead Local Charity Drives", "title_vi": "Cộng đồng tôn giáo dẫn đầu quyên góp từ thiện địa phương"}, {"id": "rel2", "station": "BBC", "topic": "Tôn giáo", "level": "Trung cấp · B1-B2", "title": "Đền chùa cổ mở tour tham quan văn hóa (Historic Temples Open Cultural Tours)", "sentences": [{"en": "Ancient religious sites are welcoming visitors interested in architecture, history, and quiet reflection.", "vi": "Các di tích tôn giáo cổ xưa đang đón du khách quan tâm đến kiến trúc, lịch sử và sự chiêm nghiệm yên tĩnh."}, {"en": "Local guides explain the meaning of carvings, bells, and traditional festivals.", "vi": "Hướng dẫn viên địa phương giải thích ý nghĩa của các bức chạm khắc, chuông và lễ hội truyền thống."}, {"en": "Ticket donations help preserve historic buildings for future generations to admire.", "vi": "Tiền vé đóng góp giúp bảo tồn các công trình lịch sử cho các thế hệ tương lai chiêm ngưỡng."}], "vocab": [{"w": "architecture", "vi": "kiến trúc"}, {"w": "reflection", "vi": "sự chiêm nghiệm"}, {"w": "carving", "vi": "hình chạm khắc"}, {"w": "preserve", "vi": "bảo tồn"}], "quiz": [{"q": "What do local guides explain at historic sites?", "options": ["Carvings, bells, and traditional festivals", "Bus schedules", "Phone apps", "Sports scores"], "ans": 0}, {"q": "How are ticket donations used?", "options": ["To preserve historic buildings", "To build airports", "To buy cars", "To paint buses"], "ans": 0}], "text": "Ancient religious sites are welcoming visitors interested in architecture, history, and quiet reflection. Local guides explain the meaning of carvings, bells, and traditional festivals. Ticket donations help preserve historic buildings for future generations to admire.", "vi": "Các di tích tôn giáo cổ xưa đang đón du khách quan tâm đến kiến trúc, lịch sử và sự chiêm nghiệm yên tĩnh. Hướng dẫn viên địa phương giải thích ý nghĩa của các bức chạm khắc, chuông và lễ hội truyền thống. Tiền vé đóng góp giúp bảo tồn các công trình lịch sử cho các thế hệ tương lai chiêm ngưỡng.", "title_en": "Historic Temples Open Cultural Tours", "title_vi": "Đền chùa cổ mở tour tham quan văn hóa"}, {"id": "ai1", "station": "VOA", "topic": "Trí tuệ nhân tạo", "level": "Trung cấp · B1", "title": "Gia sư AI giúp học sinh luyện ngoại ngữ (AI Tutors Help Students Practice Languages)", "sentences": [{"en": "Artificial intelligence apps can now hold simple conversations to help learners practice speaking.", "vi": "Các ứng dụng trí tuệ nhân tạo giờ có thể trò chuyện đơn giản để giúp người học luyện nói."}, {"en": "Students receive instant feedback on grammar and pronunciation without feeling shy.", "vi": "Học sinh nhận được phản hồi tức thì về ngữ pháp và phát âm mà không cảm thấy ngại ngùng."}, {"en": "Teachers say AI works best as a helpful partner alongside real human interaction.", "vi": "Các giáo viên cho biết AI phát huy hiệu quả nhất như một trợ thủ bên cạnh sự tương tác thực với con người."}], "vocab": [{"w": "artificial intelligence", "vi": "trí tuệ nhân tạo"}, {"w": "instant feedback", "vi": "phản hồi tức thì"}, {"w": "partner", "vi": "người đồng hành, trợ thủ"}, {"w": "interaction", "vi": "sự tương tác"}], "quiz": [{"q": "What can AI apps give students instantly?", "options": ["Feedback on grammar and pronunciation", "Paper notebooks", "Free lunches", "Bus passes"], "ans": 0}, {"q": "How does AI work best according to teachers?", "options": ["Alongside real human interaction", "Replacing all friends", "Without internet", "In silence"], "ans": 0}], "text": "Artificial intelligence apps can now hold simple conversations to help learners practice speaking. Students receive instant feedback on grammar and pronunciation without feeling shy. Teachers say AI works best as a helpful partner alongside real human interaction.", "vi": "Các ứng dụng trí tuệ nhân tạo giờ có thể trò chuyện đơn giản để giúp người học luyện nói. Học sinh nhận được phản hồi tức thì về ngữ pháp và phát âm mà không cảm thấy ngại ngùng. Các giáo viên cho biết AI phát huy hiệu quả nhất như một trợ thủ bên cạnh sự tương tác thực với con người.", "title_en": "AI Tutors Help Students Practice Languages", "title_vi": "Gia sư AI giúp học sinh luyện ngoại ngữ"}, {"id": "ai2", "station": "BBC", "topic": "Trí tuệ nhân tạo", "level": "Trung cấp · B1-B2", "title": "AI nâng cao độ chính xác dự báo thời tiết (AI Improves Weather Forecasting Accuracy)", "sentences": [{"en": "Meteorologists are using machine learning models to analyze vast amounts of satellite data.", "vi": "Các nhà khí tượng đang dùng mô hình học máy để phân tích lượng lớn dữ liệu vệ tinh."}, {"en": "The new systems can predict storm paths days earlier than traditional simulations.", "vi": "Hệ thống mới có thể dự đoán đường đi của bão sớm hơn nhiều ngày so với mô phỏng truyền thống."}, {"en": "Faster forecasts give coastal towns extra time to prepare and stay safe.", "vi": "Dự báo nhanh hơn giúp các thị trấn ven biển có thêm thời gian chuẩn bị và đảm bảo an toàn."}], "vocab": [{"w": "meteorologist", "vi": "nhà khí tượng học"}, {"w": "machine learning", "vi": "học máy"}, {"w": "predict", "vi": "dự đoán"}, {"w": "simulation", "vi": "sự mô phỏng"}], "quiz": [{"q": "What do machine learning models analyze?", "options": ["Vast amounts of satellite data", "Shopping lists", "Music playlists", "Sports jerseys"], "ans": 0}, {"q": "How do faster forecasts help coastal towns?", "options": ["Extra time to prepare and stay safe", "Warmer winters", "More rain", "Higher waves"], "ans": 0}], "text": "Meteorologists are using machine learning models to analyze vast amounts of satellite data. The new systems can predict storm paths days earlier than traditional simulations. Faster forecasts give coastal towns extra time to prepare and stay safe.", "vi": "Các nhà khí tượng đang dùng mô hình học máy để phân tích lượng lớn dữ liệu vệ tinh. Hệ thống mới có thể dự đoán đường đi của bão sớm hơn nhiều ngày so với mô phỏng truyền thống. Dự báo nhanh hơn giúp các thị trấn ven biển có thêm thời gian chuẩn bị và đảm bảo an toàn.", "title_en": "AI Improves Weather Forecasting Accuracy", "title_vi": "AI nâng cao độ chính xác dự báo thời tiết"}, {"id": "gam1", "station": "VOA", "topic": "Games", "level": "Cơ bản · A2-B1", "title": "Game giáo dục giúp việc học trở nên thú vị (Educational Video Games Make Learning Fun)", "sentences": [{"en": "Teachers are using puzzle and word games to help students remember new vocabulary.", "vi": "Các giáo viên đang dùng trò chơi giải đố và trò chơi từ vựng để giúp học sinh nhớ từ mới."}, {"en": "Short challenges and rewards keep learners motivated to practice every day.", "vi": "Những thử thách ngắn và phần thưởng giúp người học có động lực luyện tập mỗi ngày."}, {"en": "Parents are reminded to set healthy time limits so children balance play and rest.", "vi": "Phụ huynh được nhắc đặt giới hạn thời gian hợp lý để trẻ cân bằng giữa chơi và nghỉ ngơi."}], "vocab": [{"w": "puzzle", "vi": "trò chơi giải đố"}, {"w": "motivated", "vi": "có động lực"}, {"w": "reward", "vi": "phần thưởng"}, {"w": "time limit", "vi": "giới hạn thời gian"}], "quiz": [{"q": "What keep learners motivated to practice?", "options": ["Short challenges and rewards", "Long exams only", "Boring lists", "Loud alarms"], "ans": 0}, {"q": "Why should parents set healthy time limits?", "options": ["To balance play and rest", "To lose scores", "To break phones", "To skip homework"], "ans": 0}], "text": "Teachers are using puzzle and word games to help students remember new vocabulary. Short challenges and rewards keep learners motivated to practice every day. Parents are reminded to set healthy time limits so children balance play and rest.", "vi": "Các giáo viên đang dùng trò chơi giải đố và trò chơi từ vựng để giúp học sinh nhớ từ mới. Những thử thách ngắn và phần thưởng giúp người học có động lực luyện tập mỗi ngày. Phụ huynh được nhắc đặt giới hạn thời gian hợp lý để trẻ cân bằng giữa chơi và nghỉ ngơi.", "title_en": "Educational Video Games Make Learning Fun", "title_vi": "Game giáo dục giúp việc học trở nên thú vị"}, {"id": "gam2", "station": "BBC", "topic": "Games", "level": "Trung cấp · B1-B2", "title": "Giải đấu thể thao điện tử thu hút khán giả toàn cầu (Esports Tournaments Attract Global Audiences)", "sentences": [{"en": "Competitive video gaming events now fill large arenas and draw millions of online viewers.", "vi": "Các sự kiện thi đấu game điện tử nay lấp đầy các nhà thi đấu lớn và thu hút hàng triệu khán giả trực tuyến."}, {"en": "Top players train like athletes, focusing on quick reflexes, strategy, and teamwork.", "vi": "Các tuyển thủ hàng đầu tập luyện như vận động viên, chú trọng phản xạ nhanh, chiến thuật và tinh thần đồng đội."}, {"en": "Universities are even offering scholarships and courses in game design.", "vi": "Các trường đại học thậm chí còn cấp học bổng và mở khóa học về thiết kế trò chơi."}], "vocab": [{"w": "esports", "vi": "thể thao điện tử"}, {"w": "arena", "vi": "nhà thi đấu"}, {"w": "reflex", "vi": "phản xạ"}, {"w": "scholarship", "vi": "học bổng"}], "quiz": [{"q": "What do top esports players focus on?", "options": ["Quick reflexes, strategy, and teamwork", "Cooking speed", "Driving trucks", "Painting walls"], "ans": 0}, {"q": "What are some universities offering?", "options": ["Scholarships and game design courses", "Free cars", "Hotel rooms", "Train passes"], "ans": 0}], "text": "Competitive video gaming events now fill large arenas and draw millions of online viewers. Top players train like athletes, focusing on quick reflexes, strategy, and teamwork. Universities are even offering scholarships and courses in game design.", "vi": "Các sự kiện thi đấu game điện tử nay lấp đầy các nhà thi đấu lớn và thu hút hàng triệu khán giả trực tuyến. Các tuyển thủ hàng đầu tập luyện như vận động viên, chú trọng phản xạ nhanh, chiến thuật và tinh thần đồng đội. Các trường đại học thậm chí còn cấp học bổng và mở khóa học về thiết kế trò chơi.", "title_en": "Esports Tournaments Attract Global Audiences", "title_vi": "Giải đấu thể thao điện tử thu hút khán giả toàn cầu"}];
+
+    let audioCtx = null;
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playTone(freq, dur = 0.16, type = "triangle", delay = 0) {
+      const c = ensureAudioCtx();
+      if (!c) return;
+      const t = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.11, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    }
+    function playWin() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.2, "triangle", i * 0.1));
+    }
+    function playBuzz() {
+      playTone(170, 0.26, "sawtooth", 0);
+    }
+
+    const fwCanvas = document.getElementById("fwCanvas");
+    const fwCtx = fwCanvas.getContext("2d");
+    let fwParts = [];
+    function resizeFw() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFw);
+    resizeFw();
+
+    function launchFireworks() {
+      for (let b = 0; b < 4; b++) {
+        const cx = 120 + Math.random() * (fwCanvas.width - 240);
+        const cy = 90 + Math.random() * (fwCanvas.height * 0.45);
+        const col = ["#fde047", "#38bdf8", "#f43f5e", "#4ade80"][b % 4];
+        for (let i = 0; i < 28; i++) {
+          const a = (Math.PI * 2 * i) / 28;
+          const s = 2 + Math.random() * 4.5;
+          fwParts.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 55, color: col });
+        }
+      }
+    }
+    function fwLoop() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      fwParts = fwParts.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.life -= 1;
+        fwCtx.globalAlpha = Math.max(0, p.life / 55);
+        fwCtx.fillStyle = p.color;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        fwCtx.fill();
+        return p.life > 0;
+      });
+      fwCtx.globalAlpha = 1;
+      requestAnimationFrame(fwLoop);
+    }
+    fwLoop();
+
+    const STORAGE_KEY = "voa_bbc_progress_v1";
+    let learnedIds = new Set();
+    let filterStation = "ALL";
+    let filterTopic = "ALL";
+    let filterStatus = "ALL";
+    let searchQuery = "";
+    let filteredLessons = LESSONS.slice();
+    let currentIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let answeredSet = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.learnedIds)) learnedIds = new Set(data.learnedIds);
+        if (typeof data.score === "number") score = data.score;
+        if (typeof data.streak === "number") streak = data.streak;
+      } catch (e) {}
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          learnedIds: Array.from(learnedIds),
+          score,
+          streak
+        }));
+      } catch (e) {}
+    }
+    loadProgress();
+
+    const scorePill = document.getElementById("scorePill");
+    const streakPill = document.getElementById("streakPill");
+    const progressPill = document.getElementById("progressPill");
+    const countPill = document.getElementById("countPill");
+    const topicSelect = document.getElementById("topicSelect");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const markDoneBtn = document.getElementById("markDoneBtn");
+    const guideModal = document.getElementById("guideModal");
+    const lessonSelect = document.getElementById("lessonSelect");
+    const stationBadge = document.getElementById("stationBadge");
+    const topicBadge = document.getElementById("topicBadge");
+    const levelBadge = document.getElementById("levelBadge");
+    const lessonTitle = document.getElementById("lessonTitle");
+    const enText = document.getElementById("enText");
+    const viWrap = document.getElementById("viWrap");
+    const viText = document.getElementById("viText");
+    const transcriptBox = document.getElementById("transcriptBox");
+    const sentenceList = document.getElementById("sentenceList");
+    const quizSection = document.getElementById("quizSection");
+    const dictSection = document.getElementById("dictSection");
+    const vocabList = document.getElementById("vocabList");
+    const rateRange = document.getElementById("rateRange");
+    const rateVal = document.getElementById("rateVal");
+    const voiceStatus = document.getElementById("voiceStatus");
+
+    function updateHud() {
+      scorePill.textContent = `Điểm: ${score}`;
+      streakPill.textContent = `Đúng liên tiếp: ${streak}`;
+      progressPill.textContent = `Đã học: ${learnedIds.size}/${LESSONS.length}`;
+      saveProgress();
+      if (score > 0 && score % 100 === 0) {
+        launchFireworks();
+        playWin();
+      }
+    }
+
+    function applyFilters() {
+      document.getElementById("btnAll").classList.toggle("active", filterStation === "ALL");
+      document.getElementById("btnVOA").classList.toggle("active", filterStation === "VOA");
+      document.getElementById("btnBBC").classList.toggle("active", filterStation === "BBC");
+      const q = searchQuery.trim().toLowerCase();
+      filteredLessons = LESSONS.filter(l => {
+        const okSt = filterStation === "ALL" || l.station === filterStation;
+        const okTp = filterTopic === "ALL" || l.topic === filterTopic;
+        const isLearned = learnedIds.has(l.id);
+        const okDone = filterStatus === "ALL" || (filterStatus === "LEARNED" && isLearned) || (filterStatus === "UNLEARNED" && !isLearned);
+        const haystack = `${l.title} ${l.title_en || ""} ${l.title_vi || ""} ${l.topic} ${l.text} ${l.vi} ${l.vocab.map(v => v.w + " " + v.vi).join(" ")}`.toLowerCase();
+        const okQ = !q || haystack.includes(q);
+        return okSt && okTp && okDone && okQ;
+      });
+      countPill.textContent = `Số bài: ${filteredLessons.length}`;
+      currentIdx = 0;
+      if (filteredLessons.length === 0) {
+        lessonSelect.innerHTML = `<option value="0">Không tìm thấy bài phù hợp</option>`;
+        lessonTitle.textContent = "Không tìm thấy bài nghe phù hợp với từ khóa/bộ lọc."; const anchorEl = document.getElementById("anchorInfo"); if (anchorEl) anchorEl.textContent = "";
+        sentenceList.innerHTML = "";
+        quizSection.innerHTML = "";
+        vocabList.innerHTML = "";
+        markDoneBtn.disabled = true;
+        return;
+      }
+      markDoneBtn.disabled = false;
+      lessonSelect.innerHTML = filteredLessons.map((l, i) => {
+        const mark = learnedIds.has(l.id) ? "✓ " : "";
+        return `<option value="${i}">${mark}[${l.station} · ${l.topic}] ${l.title_vi || l.title}</option>`;
+      }).join("");
+      renderLesson();
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      voiceStatus.textContent = "Đã dừng phát âm";
+    }
+
+    function pickVoice(station) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (station === "BBC") {
+        return voices.find(v => v.lang === "en-GB") || voices.find(v => v.lang.startsWith("en-")) || null;
+      }
+      return voices.find(v => v.lang === "en-US") || voices.find(v => v.lang.startsWith("en-")) || null;
+    }
+
+    function speakText(text, station, label) {
+      if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent = "Trình duyệt chưa hỗ trợ đọc giọng nói (TTS).";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickVoice(station);
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang;
+      } else {
+        u.lang = station === "BBC" ? "en-GB" : "en-US";
+      }
+      u.rate = parseFloat(rateRange.value);
+      u.onstart = () => { voiceStatus.textContent = `Đang đọc ${label} — đài ${station} (${u.lang})...`; };
+      u.onend = () => { voiceStatus.textContent = `Đã đọc xong ${label}.`; };
+      window.speechSynthesis.speak(u);
+    }
+
+    const TOPIC_EN = {
+      "Kinh tế": "Economy",
+      "Công nghệ": "Technology",
+      "Sức khỏe": "Health",
+      "Văn hóa": "Culture",
+      "Chiến sự": "World Conflicts",
+      "Thiên tai": "Natural Disasters",
+      "Khí hậu": "Climate",
+      "Bóng đá": "Football",
+      "Âm nhạc": "Music",
+      "Thời trang": "Fashion",
+      "Học đường": "Education",
+      "Du lịch": "Travel",
+      "Y tế toàn cầu": "Global Health",
+      "Cạnh tranh chiến lược": "Strategic Competition",
+      "Giao thông": "Transportation",
+      "Mạng xã hội": "Social Media",
+      "Xe điện": "Electric Vehicles",
+      "Tôn giáo": "Religion",
+      "Trí tuệ nhân tạo": "Artificial Intelligence",
+      "Games": "Games"
+    };
+    const VOA_ANCHORS = ["Sarah Miller", "David Brooks", "Emily Carter", "Michael Reed"];
+    const BBC_ANCHORS = ["Oliver Bennett", "Charlotte Hughes", "James Parker", "Emma Davies"];
+
+    function getAnchorName(lesson, idx) {
+      const list = lesson.station === "BBC" ? BBC_ANCHORS : VOA_ANCHORS;
+      return list[idx % list.length];
+    }
+
+    function getIntroLine(lesson, idx) {
+      const anchor = getAnchorName(lesson, idx);
+      const topicEn = TOPIC_EN[lesson.topic] || lesson.topic;
+      const stationName = lesson.station === "BBC" ? "BBC News" : "VOA Learning English";
+      return `Hello, I'm ${anchor} from ${stationName}. Today's topic is ${topicEn}: ${lesson.title_en || lesson.title}.`;
+    }
+
+    function getIntroVi(lesson, idx) {
+      const anchor = getAnchorName(lesson, idx);
+      const stationName = lesson.station === "BBC" ? "đài BBC News" : "đài VOA Learning English";
+      return `Xin chào, tôi là ${anchor} đến từ ${stationName}. Chủ đề hôm nay là ${lesson.topic}: ${lesson.title_vi || lesson.title}.`;
+    }
+
+    function playLesson() {
+      const lesson = filteredLessons[currentIdx];
+      const intro = getIntroLine(lesson, currentIdx);
+      speakText(`${intro} ${lesson.text}`, lesson.station, `cả bản tin (MC ${getAnchorName(lesson, currentIdx)})`);
+    }
+
+    function renderLesson() {
+      stopSpeech();
+      answeredSet.clear();
+      const l = filteredLessons[currentIdx];
+      lessonSelect.value = String(currentIdx);
+      stationBadge.textContent = l.station === "VOA" ? "VOA (MỸ)" : "BBC (ANH)";
+      stationBadge.className = `badge ${l.station.toLowerCase()}`;
+      topicBadge.textContent = l.topic;
+      levelBadge.textContent = l.level;
+      lessonTitle.textContent = `${currentIdx + 1}/${filteredLessons.length}. ${l.title}`;
+      const anchorEl = document.getElementById("anchorInfo");
+      if (anchorEl) {
+        const anchorName = getAnchorName(l, currentIdx);
+        const introLine = getIntroLine(l, currentIdx);
+        const introVi = getIntroVi(l, currentIdx);
+        anchorEl.innerHTML = `🎙️ <strong>Phát thanh viên:</strong> ${anchorName} (${l.station})<br><span style="color:#f8fafc;"><em>"${introLine}"</em></span><br><span style="color:#fde68a;">🇻🇳 <em>"${introVi}"</em></span>`;
+      }
+      enText.textContent = l.text;
+      viText.textContent = l.vi;
+      viWrap.classList.add("hidden");
+      transcriptBox.classList.add("hidden");
+
+      sentenceList.innerHTML = l.sentences.map((s, si) => `
+        <div class="sent-item">
+          <div class="sent-top">
+            <span class="sent-num">Câu ${si + 1}</span>
+            <div class="audio-buttons">
+              <button class="small primary" type="button" data-play-sent="${si}">▶ Nghe câu ${si + 1}</button>
+              <button class="small warn" type="button" data-toggle-sent="${si}">Đáp án (EN/VI)</button>
+            </div>
+          </div>
+          <div class="sent-ans hidden" id="sent-ans-${si}">
+            <div class="en">${s.en}</div>
+            <div class="vi">${s.vi}</div>
+          </div>
+        </div>
+      `).join("");
+
+      sentenceList.querySelectorAll("[data-play-sent]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const si = Number(btn.dataset.playSent);
+          speakText(l.sentences[si].en, l.station, `câu ${si + 1}`);
+        });
+      });
+      sentenceList.querySelectorAll("[data-toggle-sent]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const si = Number(btn.dataset.toggleSent);
+          const box = document.getElementById(`sent-ans-${si}`);
+          if (box) box.classList.toggle("hidden");
+        });
+      });
+
+      quizSection.innerHTML = l.quiz.map((qItem, qi) => `
+        <div class="q-item" id="q-${qi}">
+          <div class="q-title">Câu ${qi + 1}: ${qItem.q}</div>
+          <div class="opts">
+            ${qItem.options.map((opt, oi) => `<button class="opt-btn" type="button" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      quizSection.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          if (answeredSet.has(qi)) return;
+          answeredSet.add(qi);
+          const correct = l.quiz[qi].ans;
+          if (oi === correct) {
+            btn.classList.add("correct");
+            score += 10;
+            streak += 1;
+            playTone(659.25, 0.14, "triangle", 0);
+            playTone(880, 0.2, "triangle", 0.08);
+          } else {
+            btn.classList.add("wrong");
+            streak = 0;
+            playBuzz();
+            const rightBtn = quizSection.querySelector(`.opt-btn[data-q="${qi}"][data-o="${correct}"]`);
+            if (rightBtn) rightBtn.classList.add("correct");
+          }
+          updateHud();
+        });
+      });
+
+      const isDone = learnedIds.has(l.id);
+      markDoneBtn.classList.toggle("is-done", isDone);
+      markDoneBtn.textContent = isDone ? "✓ Đã học xong" : "☐ Đánh dấu đã học";
+      document.getElementById("dictInput").value = "";
+      document.getElementById("dictFeedback").classList.add("hidden");
+
+      vocabList.innerHTML = l.vocab.map((v, vi) => `
+        <div class="vocab-item">
+          <div>
+            <div class="vocab-word">${v.w}</div>
+            <div class="vocab-vi">${v.vi}</div>
+          </div>
+          <button class="small primary" type="button" data-play-vocab="${vi}" title="Phát âm từ vựng" aria-label="Phát âm ${v.w}">🔊</button>
+        </div>
+      `).join("");
+
+      vocabList.querySelectorAll("[data-play-vocab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vi = Number(btn.dataset.playVocab);
+          const word = l.vocab[vi].w;
+          speakText(word, l.station, `từ "${word}"`);
+        });
+      });
+    }
+
+    document.getElementById("btnAll").addEventListener("click", () => { filterStation = "ALL"; applyFilters(); });
+    document.getElementById("btnVOA").addEventListener("click", () => { filterStation = "VOA"; applyFilters(); });
+    document.getElementById("btnBBC").addEventListener("click", () => { filterStation = "BBC"; applyFilters(); });
+    topicSelect.addEventListener("change", () => { filterTopic = topicSelect.value; applyFilters(); });
+    lessonSelect.addEventListener("change", () => {
+      currentIdx = Number(lessonSelect.value);
+      renderLesson();
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIdx = (currentIdx + 1) % filteredLessons.length;
+      renderLesson();
+    });
+
+    document.getElementById("playBtn").addEventListener("click", playLesson);
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          voiceStatus.textContent = "Đang tiếp tục phát...";
+        } else {
+          window.speechSynthesis.pause();
+          voiceStatus.textContent = "Đã tạm dừng.";
+        }
+      }
+    });
+    document.getElementById("stopBtn").addEventListener("click", stopSpeech);
+    document.getElementById("toggleEnBtn").addEventListener("click", () => {
+      transcriptBox.classList.toggle("hidden");
+    });
+    document.getElementById("toggleViBtn").addEventListener("click", () => {
+      transcriptBox.classList.remove("hidden");
+      viWrap.classList.toggle("hidden");
+    });
+    document.getElementById("showAllSentBtn").addEventListener("click", () => {
+      sentenceList.querySelectorAll(".sent-ans").forEach(el => el.classList.remove("hidden"));
+    });
+    document.getElementById("hideAllSentBtn").addEventListener("click", () => {
+      sentenceList.querySelectorAll(".sent-ans").forEach(el => el.classList.add("hidden"));
+    });
+    rateRange.addEventListener("input", () => {
+      rateVal.textContent = `${Number(rateRange.value).toFixed(2)}x`;
+    });
+
+    document.getElementById("modeListen").addEventListener("click", () => {
+      document.getElementById("modeListen").classList.add("active");
+      document.getElementById("modeDict").classList.remove("active");
+      quizSection.classList.remove("hidden");
+      dictSection.classList.add("hidden");
+    });
+    document.getElementById("modeDict").addEventListener("click", () => {
+      document.getElementById("modeDict").classList.add("active");
+      document.getElementById("modeListen").classList.remove("active");
+      quizSection.classList.add("hidden");
+      dictSection.classList.remove("hidden");
+    });
+
+    document.getElementById("checkDictBtn").addEventListener("click", () => {
+      const l = filteredLessons[currentIdx];
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim().split(/\s+/).filter(Boolean);
+      const ansWords = norm(l.text);
+      const userWords = norm(document.getElementById("dictInput").value);
+      let match = 0;
+      const len = Math.min(ansWords.length, userWords.length);
+      for (let i = 0; i < len; i++) {
+        if (ansWords[i] === userWords[i]) match++;
+      }
+      const pct = ansWords.length ? Math.round((match / ansWords.length) * 100) : 0;
+      const fb = document.getElementById("dictFeedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `Độ chính xác theo vị trí từ: <strong>${pct}%</strong> (${match}/${ansWords.length} từ khớp).`;
+      if (pct >= 80) {
+        score += 20;
+        streak += 1;
+        playWin();
+      } else {
+        playTone(440, 0.14, "sine");
+      }
+      updateHud();
+    });
+
+    document.getElementById("showDictAnsBtn").addEventListener("click", () => {
+      transcriptBox.classList.remove("hidden");
+      viWrap.classList.remove("hidden");
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      applyFilters();
+    });
+    statusFilter.addEventListener("change", () => {
+      filterStatus = statusFilter.value;
+      applyFilters();
+    });
+    markDoneBtn.addEventListener("click", () => {
+      if (filteredLessons.length === 0) return;
+      const l = filteredLessons[currentIdx];
+      if (learnedIds.has(l.id)) {
+        learnedIds.delete(l.id);
+      } else {
+        learnedIds.add(l.id);
+        playTone(659.25, 0.14, "triangle", 0);
+        playTone(880, 0.18, "triangle", 0.08);
+      }
+      const isDone = learnedIds.has(l.id);
+      markDoneBtn.classList.toggle("is-done", isDone);
+      markDoneBtn.textContent = isDone ? "✓ Đã học xong" : "☐ Đánh dấu đã học";
+      const opt = lessonSelect.options[currentIdx];
+      if (opt) opt.textContent = `${isDone ? "✓ " : ""}[${l.station} · ${l.topic}] ${l.title_vi || l.title}`;
+      updateHud();
+    });
+
+    document.getElementById("guideBtn").addEventListener("click", () => {
+      guideModal.classList.remove("hidden");
+    });
+    document.getElementById("closeGuideBtn").addEventListener("click", () => {
+      guideModal.classList.add("hidden");
+    });
+    guideModal.addEventListener("click", (e) => {
+      if (e.target === guideModal) guideModal.classList.add("hidden");
+    });
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ và điểm đã lưu?")) {
+        learnedIds.clear();
+        score = 0;
+        streak = 0;
+        localStorage.removeItem(STORAGE_KEY);
+        updateHud();
+        applyFilters();
+        guideModal.classList.add("hidden");
+      }
+    });
+
+    updateHud();
+    applyFilters();
+  </script>
+</body>
+</html>
